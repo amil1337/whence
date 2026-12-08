@@ -440,8 +440,15 @@ def forgot_password(data: ForgotPasswordRequest, request: Request):
             )
 
     if token and recipient:
-        scheme = "https" if is_https_request(request) else request.url.scheme
-        reset_url = f"{scheme}://{request.url.netloc}/auth.html?reset={token}#reset-password"
+        public_base = os.getenv("PUBLIC_URL", "").strip().rstrip("/")
+        if not public_base:
+            origin = request.headers.get("origin", "").strip().rstrip("/")
+            if origin.startswith(("https://", "http://")):
+                public_base = origin
+            else:
+                scheme = "https" if is_https_request(request) else request.url.scheme
+                public_base = f"{scheme}://{request.url.netloc}"
+        reset_url = f"{public_base}/auth.html?reset={token}#reset-password"
         send_password_reset_email(recipient, first_name, reset_url)
 
     return {"message": "If an account exists for that email, we sent a password reset link."}

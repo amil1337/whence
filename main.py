@@ -240,7 +240,7 @@ def home(request: Request):
 
 @app.get("/auth.html", include_in_schema=False)
 def auth_page(request: Request):
-    if current_account(request):
+    if current_account(request) and not request.query_params.get("reset"):
         return RedirectResponse("/dashboard", status_code=303, headers={"Cache-Control": "no-store"})
     return FileResponse(FRONTEND / "auth.html", headers={"Cache-Control": "no-store"})
 
