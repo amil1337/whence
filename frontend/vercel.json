@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "https://whence-9231af2beeb0.herokuapp.com/" },
+    { "source": "/index.html", "destination": "https://whence-9231af2beeb0.herokuapp.com/index.html" },
+    { "source": "/auth.html", "destination": "https://whence-9231af2beeb0.herokuapp.com/auth.html" },
+    { "source": "/dashboard", "destination": "https://whence-9231af2beeb0.herokuapp.com/dashboard" },
+    { "source": "/dashboard.html", "destination": "https://whence-9231af2beeb0.herokuapp.com/dashboard.html" },
+    { "source": "/api/:path*", "destination": "https://whence-9231af2beeb0.herokuapp.com/api/:path*" }
+  ]
+}

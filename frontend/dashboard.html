@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Whence</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png" sizes="512x512">
+  <link rel="stylesheet" href="./styles.css?v=tracker-2">
+  <link rel="stylesheet" href="./dashboard.css?v=workspace-110">
+  <script src="./api.js" defer></script>
+  <script src="./dashboard.js?v=workspace-119" defer></script>
+</head>
+<body class="dashboard-page" data-dashboard-loading>
+  <svg class="workspace-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3 12.5a23 23 0 0 0 18 0m-9 .5v2.5"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24"><path d="M4 21h16M7 21V6l10-3v18M10 9h1m2.5 0h1M10 13h1m2.5 0h1M10 17h1m2.5 0h1"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 9h16c0-2-2-3-2-9m-8 12a2.3 2.3 0 0 0 4 0"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M7.5 3v5m9-5v5m-13 2.5h17"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="m6.5 9 5.5 5.5L17.5 9"/></symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="icon-scan" viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v3m11-5h3a2 2 0 0 1 2 2v3M4 15v3a2 2 0 0 0 2 2h3m11-5v3a2 2 0 0 1-2 2h-3M4 12h16"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.66 3.58 3 8 3s8-1.34 8-3v-13M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></symbol>
+    <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9.4"/></symbol>
+    <symbol id="icon-warning" viewBox="0 0 24 24"><path d="M10.4 4.9 3.3 18a1.8 1.8 0 0 0 1.6 2.7h14.2a1.8 1.8 0 0 0 1.6-2.7L13.6 4.9a1.8 1.8 0 0 0-3.2 0ZM12 9.5v4.1m0 3.3h.01"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+    <symbol id="icon-exit" viewBox="0 0 24 24"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m3-12 4 4-4 4m-5-4h9"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></symbol>
+    <symbol id="icon-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="M12 4 14.1 9.9 20 12l-5.9 2.1L12 20l-2.1-5.9L4 12l5.9-2.1Z"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24"><path d="M20 4 10.5 13.5M20 4l-5.5 16-3.5-6.5L4 10 20 4Z"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16H7.5A2.5 2.5 0 0 1 5 13.5Z"/><path d="M9 9h6M9 12h4"/></symbol>
+    <symbol id="icon-award" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5"/><path d="m9.2 13.8-1 6.2 3.8-2.2 3.8 2.2-1-6.2"/></symbol>
+    <symbol id="icon-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m6.35 6.35 11.3 11.3"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/><path d="m14 6 4 4"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.4 2.4 2.4 4.8-5.1"/></symbol>
+    <symbol id="icon-error-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8.2v4.3m0 3.2h.01"/></symbol>
+    <symbol id="icon-info-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11.2v4.6m0-7.5h.01"/></symbol>
+  </svg>
+
+  <div class="dashboard-shell">
+    <aside class="workspace-sidebar">
+      <a class="brand workspace-brand" href="#overview" aria-label="Whence dashboard">
+        <img src="./assets/whence-mark.png" width="32" height="32" alt="">
+        <span>Whence</span>
+      </a>
+      <button class="workspace-icon-button workspace-menu-toggle" id="workspace-menu-toggle" type="button" aria-expanded="false" aria-controls="workspace-nav" aria-label="Open navigation">
+        <svg class="ui-icon" aria-hidden="true"><use href="#icon-menu"/></svg>
+      </button>
+      <nav class="workspace-nav" id="workspace-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#overview" aria-current="location" aria-label="Home" title="Home"><svg class="ui-icon" aria-hidden="true"><use href="#icon-grid"/></svg><span class="workspace-nav-label">Home</span></a></li>
+          <li><a href="#roles" aria-label="Found roles" title="Found roles"><svg class="ui-icon" aria-hidden="true"><use href="#icon-briefcase"/></svg><span class="workspace-nav-label">Found roles</span><span class="workspace-nav-count" id="nav-unread" aria-hidden="true" hidden></span></a></li>
+          <li><a href="#stats-deadlines" aria-label="Applications &amp; deadlines" title="Applications &amp; deadlines"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><span class="workspace-nav-label">Applications</span></a></li>
+          <li><a href="#companies" aria-label="Companies" title="Companies"><svg class="ui-icon" aria-hidden="true"><use href="#icon-building"/></svg><span class="workspace-nav-label">Companies</span></a></li>
+          <li id="alerts-nav"><a href="#alerts" aria-label="Auto alerts" title="Auto alerts"><svg class="ui-icon" aria-hidden="true"><use href="#icon-bell"/></svg><span class="workspace-nav-label">Auto alerts</span></a></li>
+          <li><a href="#usage-limits" id="usage-nav" aria-label="Usage &amp; limits" title="Usage &amp; limits"><svg class="ui-icon" aria-hidden="true"><use href="#icon-scan"/></svg><span class="workspace-nav-label">Usage &amp; limits</span></a></li>
+          <li><a href="#activity-section" aria-label="Activity &amp; statistics" title="Activity &amp; statistics"><svg class="ui-icon" aria-hidden="true"><use href="#icon-activity"/></svg><span class="workspace-nav-label">Activity</span></a></li>
+          <li class="workspace-collapse-row">
+            <button class="workspace-collapse" id="workspace-collapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true" aria-controls="workspace-nav">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M10.5 3v18M5.5 6h2.5m-2.5 2.5h2.5m-2.5 2.5h2.5"/>
+              </svg>
+              <span class="workspace-nav-label">Collapse sidebar</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="workspace-main">
+      <header class="workspace-toolbar">
+        <p class="dashboard-date">
+          <svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+          <time id="dashboard-date"></time>
+        </p>
+        <div class="workspace-tools">
+          <a class="workspace-icon-button workspace-report"
+             href="https://t.me/amilIbrahimli?text=Whence%20issue%20report%3A%20"
+             target="_blank" rel="noopener noreferrer" title="Report an issue via Telegram">
+            <svg class="ui-icon" aria-hidden="true"><use href="#icon-warning"/></svg><span>Report</span>
+          </a>
+          <details class="workspace-profile" id="workspace-profile">
+            <summary aria-label="Account menu">
+              <span class="profile-avatar" id="profile-avatar" aria-hidden="true"><svg class="ui-icon"><use href="#icon-user"/></svg></span>
+              <span class="profile-name" id="profile-first-name">Account</span>
+              <svg class="ui-icon profile-chevron" aria-hidden="true"><use href="#icon-down"/></svg>
+            </summary>
+            <div class="profile-menu">
+              <div class="profile-identity">
+                <strong id="profile-name">Your account</strong>
+                <span id="profile-email"></span>
+              </div>
+              <button class="profile-menu-action" id="open-profile-settings" type="button" aria-haspopup="dialog" aria-controls="profile-settings" disabled>
+                <svg class="ui-icon" aria-hidden="true"><use href="#icon-sliders"/></svg> Settings
+              </button>
+              <button class="profile-menu-action" id="sign-out" type="button">
+                <svg class="ui-icon" aria-hidden="true"><use href="#icon-exit"/></svg> Sign out
+              </button>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <main class="dashboard" id="overview">
+        <div class="dashboard-heading">
+          <div>
+            <h1 class="dashboard-greeting" id="dashboard-title">
+              <span id="dashboard-greeting">Hello</span>
+              <img class="greeting-wave" src="./assets/wave-hand-ios-26.4.png" alt="Waving hand" width="160" height="160">
+            </h1>
+          </div>
+        </div>
+        <div class="dashboard-feedback" id="dashboard-feedback" hidden>
+          <p class="dashboard-feedback-text" id="dashboard-status" role="status"></p>
+          <button class="button button--quiet dashboard-small-button" id="retry-dashboard" type="button" hidden>Retry</button>
+        </div>
+
+        <dialog class="dashboard-dialog dashboard-editor" id="profile-settings" aria-labelledby="profile-settings-title">
+          <h2 id="profile-settings-title">Settings</h2>
+          <form id="profile-settings-form">
+            <div class="dashboard-editor-fields">
+              <label class="auth-field"><span>First name</span><input type="text" name="first_name" maxlength="80" autocomplete="given-name" required></label>
+              <label class="auth-field"><span>Last name</span><input type="text" name="last_name" maxlength="80" autocomplete="family-name" required></label>
+              <label class="auth-field"><span>Sign-in email</span><input type="email" name="email" readonly></label>
+              <div class="auth-field">
+                <span id="profile-fields-label">Target internship fields <small>(leave empty for all)</small></span>
+                <div class="profile-field-options" id="profile-target-fields" role="group" aria-labelledby="profile-fields-label">
+                  <button type="button" class="button catalog-company" data-target-field="software" aria-pressed="false">Software &amp; IT</button>
+                  <button type="button" class="button catalog-company" data-target-field="ai_data" aria-pressed="false">AI &amp; Data</button>
+                  <button type="button" class="button catalog-company" data-target-field="hardware" aria-pressed="false">Hardware &amp; Engineering</button>
+                  <button type="button" class="button catalog-company" data-target-field="design" aria-pressed="false">Architecture &amp; Design</button>
+                  <button type="button" class="button catalog-company" data-target-field="business" aria-pressed="false">Business &amp; Product</button>
+                  <button type="button" class="button catalog-company" data-target-field="marketing" aria-pressed="false">Marketing &amp; Social Media</button>
+                  <button type="button" class="button catalog-company" data-target-field="finance" aria-pressed="false">Finance &amp; Accounting</button>
+                  <button type="button" class="button catalog-company" data-target-field="other" aria-pressed="false">HR, Legal &amp; Other</button>
+                </div>
+                <input id="profile-custom-fields" type="text" maxlength="200" placeholder="Other fields (optional), e.g. Cybersecurity, Law, Frontend">
+              </div>
+            </div>
+            <div class="dashboard-inline-actions">
+              <button class="button button--quiet dashboard-danger settings-delete-action" type="button" id="open-delete-account">Delete account</button>
+              <button class="button button--quiet" type="button" id="profile-settings-cancel">Cancel</button>
+              <button class="button button--primary" type="submit">Save</button>
+            </div>
+          </form>
+          <form id="delete-account-form" hidden>
+            <p class="profile-delete-note">Enter your password to permanently delete your account, saved companies, roles and alert settings.</p>
+            <label class="auth-field"><span>Current password</span><input type="password" name="password" maxlength="128" autocomplete="current-password" required></label>
+            <div class="dashboard-inline-actions">
+              <button class="button button--quiet" type="button" id="cancel-delete-account">Cancel</button>
+              <button class="button settings-delete-submit" type="submit">Delete account</button>
+            </div>
+          </form>
+          <p class="dashboard-feedback-text profile-settings-feedback" id="profile-settings-feedback" role="status"></p>
+        </dialog>
+
+        <dialog class="dashboard-dialog dashboard-editor" id="company-editor" aria-labelledby="company-editor-title">
+          <div class="dashboard-editor-heading">
+            <h2 id="company-editor-title">Add company</h2>
+            <div class="segmented-control company-editor-modes" id="company-editor-modes" role="group" aria-label="Company entry type">
+              <button id="company-mode-single" type="button" aria-pressed="true" data-dashboard-action>Single add</button>
+              <button id="company-mode-bulk" type="button" aria-pressed="false" data-dashboard-action>Bulk add</button>
+            </div>
+          </div>
+          <form id="company-form" novalidate>
+            <div class="dashboard-editor-fields" id="company-fields">
+              <label class="auth-field"><span>Company name</span><input name="name" type="text" maxlength="150" required></label>
+              <label class="auth-field"><span>Career page URL</span><input name="url" type="url" required></label>
+            </div>
+            <label class="auth-field" id="keywords-field">
+              <span>Extra keywords <small>(optional, comma-separated)</small></span>
+              <input name="keywords" type="text" maxlength="300">
+            </label>
+            <label class="auth-field" id="bulk-field" hidden>
+              <span>One company per line <small id="bulk-format">Company name | Career URL | Optional keywords</small></span>
+              <textarea name="lines" rows="4" maxlength="30000" required disabled aria-describedby="bulk-format"></textarea>
+            </label>
+            <div class="auth-field" id="company-catalog-field" hidden>
+              <span id="company-catalog-description">Add companies that others are already tracking.</span>
+              <div id="company-catalog-options" role="group" aria-labelledby="company-catalog-description" tabindex="-1"></div>
+            </div>
+            <div class="dashboard-inline-actions company-editor-actions">
+              <button class="button button--quiet dashboard-danger company-editor-delete" type="button" id="delete-company-from-editor" data-dashboard-action hidden><svg class="ui-icon" aria-hidden="true"><use href="#icon-trash"/></svg><span>Delete company</span></button>
+              <div class="company-editor-primary-actions">
+                <button class="button button--quiet" type="button" id="close-company-editor">Cancel</button>
+                <button class="button button--primary" type="submit" id="save-company" data-dashboard-action>Add</button>
+              </div>
+            </div>
+            <p class="dashboard-feedback-text" id="company-form-status" role="status" hidden></p>
+          </form>
+        </dialog>
+
+        <dialog class="dashboard-dialog dashboard-confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+          <form class="dashboard-confirm-form" id="dashboard-confirmation">
+            <div class="dashboard-confirm-header">
+              <span class="dashboard-confirm-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-trash"/></svg></span>
+              <div class="dashboard-confirm-copy">
+                <h2 id="confirm-title">Delete company?</h2>
+                <p id="confirm-message"></p>
+              </div>
+            </div>
+            <ul class="dashboard-confirm-items" id="confirm-items" hidden></ul>
+            <div class="dashboard-inline-actions dashboard-confirm-actions">
+              <button class="button button--quiet" type="button" id="cancel-confirm">Cancel</button>
+              <button class="button settings-delete-submit" type="submit" id="confirm-action" data-dashboard-action>Delete</button>
+            </div>
+          </form>
+        </dialog>
+
+        <dialog class="dashboard-dialog roles-modal companies-modal" id="companies-modal" aria-labelledby="companies-modal-title">
+          <div class="dashboard-editor-heading companies-modal-header">
+            <div class="companies-modal-title-group">
+              <h2 id="companies-modal-title">Manage companies</h2>
+              <span class="dashboard-pill companies-modal-count" id="companies-modal-count">0 tracked</span>
+            </div>
+            <button class="workspace-icon-button" type="button" id="close-companies-modal" aria-label="Close">
+              <svg class="ui-icon" aria-hidden="true"><use href="#icon-close"/></svg>
+            </button>
+          </div>
+          <div class="companies-modal-searchbar">
+            <label class="roles-modal-search companies-modal-search">
+              <svg class="ui-icon" aria-hidden="true"><use href="#icon-search"/></svg>
+              <span class="dashboard-sr-only">Search companies</span>
+              <input id="companies-modal-search" type="search" placeholder="Search by name, domain, or keyword…" autocomplete="off">
+            </label>
+          </div>
+          <p class="dashboard-feedback-text companies-modal-feedback" id="companies-modal-feedback" role="status" hidden></p>
+          <div class="roles-modal-body companies-modal-body">
+            <div class="companies-table-header" id="companies-table-header">
+              <input type="checkbox" id="select-companies-checkbox" aria-label="Select all visible companies" data-dashboard-action>
+              <span>Company</span>
+              <span class="companies-col-roles">Roles</span>
+              <span class="companies-col-actions">Actions</span>
+            </div>
+            <div class="companies-table-scroll">
+              <div class="roles-modal-empty" id="companies-modal-empty" hidden>
+                <span class="role-empty-icon" data-tone="search"><svg class="ui-icon" aria-hidden="true"><use href="#icon-search"/></svg></span>
+                <p class="role-empty-title" id="companies-modal-empty-title">No matching companies.</p>
+                <p class="role-empty-message" id="companies-modal-empty-message">Try another name, URL, or keyword.</p>
+              </div>
+              <ul class="companies-modal-list" id="companies-modal-list"></ul>
+            </div>
+          </div>
+          <div class="companies-modal-footer">
+            <div class="company-tools-selection">
+              <span class="companies-selection-label" id="company-selection-summary">0 selected</span>
+              <button class="inline-help-link" type="button" id="clear-company-selection" hidden>Clear</button>
+            </div>
+            <div class="companies-modal-footer-actions">
+              <button class="button button--quiet dashboard-small-button dashboard-danger company-bulk-delete" type="button" id="delete-companies" disabled><svg class="ui-icon" aria-hidden="true"><use href="#icon-trash"/></svg><span>Delete selected</span></button>
+              <button class="button button--primary dashboard-small-button" type="button" id="done-companies-modal">Done</button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog class="dashboard-dialog roles-modal" id="roles-modal" aria-labelledby="roles-modal-title">
+          <div class="dashboard-editor-heading">
+            <h2 id="roles-modal-title">All roles &amp; applications</h2>
+            <button class="workspace-icon-button" type="button" id="close-roles-modal" aria-label="Close">
+              <svg class="ui-icon" aria-hidden="true"><use href="#icon-close"/></svg>
+            </button>
+          </div>
+          <div class="roles-modal-toolbar">
+            <div class="activity-filter-group roles-modal-filters" data-sliding-pills role="group" aria-label="Filter modal roles">
+              <span class="filter-pill-indicator" aria-hidden="true"></span>
+              <button type="button" class="activity-filter-pill" data-modal-filter="all" aria-pressed="true">All roles</button>
+              <button type="button" class="activity-filter-pill" data-modal-filter="unread" aria-pressed="false">Unread</button>
+              <button type="button" class="activity-filter-pill" data-modal-filter="applied" aria-pressed="false">Applied</button>
+              <button type="button" class="activity-filter-pill" data-modal-filter="interview" aria-pressed="false">Interview</button>
+              <button type="button" class="activity-filter-pill" data-modal-filter="offer" aria-pressed="false">Offer</button>
+              <button type="button" class="activity-filter-pill" data-modal-filter="rejected" aria-pressed="false">Rejected</button>
+            </div>
+            <label class="roles-modal-search">
+              <svg class="ui-icon" aria-hidden="true"><use href="#icon-search"/></svg>
+              <span class="dashboard-sr-only">Search all roles</span>
+              <input id="roles-modal-search" type="search" placeholder="Search title, company, or location…" autocomplete="off">
+            </label>
+          </div>
+          <div class="roles-modal-body">
+            <div class="roles-modal-empty" id="roles-modal-empty" hidden>
+              <span class="role-empty-icon" id="roles-modal-empty-badge"><svg class="ui-icon" aria-hidden="true"><use id="roles-modal-empty-icon" href="#icon-sparkles"/></svg></span>
+              <p class="role-empty-title" id="roles-modal-empty-title"></p>
+              <p class="role-empty-message" id="roles-modal-empty-message"></p>
+            </div>
+            <ul class="roles-modal-list" id="roles-modal-list"></ul>
+          </div>
+          <p class="dashboard-feedback-text" id="roles-modal-feedback" role="status" hidden></p>
+        </dialog>
+
+        <section id="roles" class="dashboard-panel dashboard-roles" aria-labelledby="roles-title" data-loading-panel aria-busy="true">
+          <div class="dashboard-panel-heading">
+            <div class="role-heading">
+              <h2 id="roles-title" tabindex="-1">Found roles</h2>
+              <div class="activity-filter-group dashboard-filters" data-sliding-pills role="group" aria-label="Filter roles">
+                <span class="filter-pill-indicator" aria-hidden="true"></span>
+                <button type="button" class="activity-filter-pill" id="all-roles" data-role-filter="all" aria-pressed="true" disabled>All roles</button>
+                <button type="button" class="activity-filter-pill" id="new-roles" data-role-filter="unread" aria-pressed="false" disabled>Unread</button>
+                <button type="button" class="activity-filter-pill" data-role-filter="applied" aria-pressed="false" disabled>Applied</button>
+                <button type="button" class="activity-filter-pill" data-role-filter="interview" aria-pressed="false" disabled>Interview</button>
+                <button type="button" class="activity-filter-pill" data-role-filter="offer" aria-pressed="false" disabled>Offer</button>
+                <button type="button" class="activity-filter-pill" data-role-filter="rejected" aria-pressed="false" disabled>Rejected</button>
+              </div>
+              <div class="role-actions">
+                <button class="button button--quiet dashboard-small-button view-all-button" id="open-roles-modal" type="button" disabled>View all</button>
+                <button class="button button--quiet dashboard-small-button role-mark-read" id="mark-read" type="button" data-dashboard-action disabled>Mark all read</button>
+              </div>
+            </div>
+            <div class="role-arrows" role="group" aria-label="Browse found roles">
+              <button class="workspace-icon-button" id="previous-roles" type="button" aria-label="Previous roles" aria-controls="role-list" disabled><svg class="ui-icon" aria-hidden="true"><use href="#icon-left"/></svg></button>
+              <button class="workspace-icon-button" id="next-roles" type="button" aria-label="Next roles" aria-controls="role-list" disabled><svg class="ui-icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
+            </div>
+          </div>
+          <p class="dashboard-feedback-text" id="roles-feedback" role="status" hidden></p>
+          <div class="role-viewport loading-roles" aria-hidden="true">
+            <ul class="role-list workspace-skeleton">
+              <li class="role-slot"><div class="loading-role"><i></i><span></span><span></span><span></span></div></li>
+              <li class="role-slot"><div class="loading-role"><i></i><span></span><span></span><span></span></div></li>
+              <li class="role-slot"><div class="loading-role"><i></i><span></span><span></span><span></span></div></li>
+              <li class="role-slot"><div class="loading-role"><i></i><span></span><span></span><span></span></div></li>
+            </ul>
+          </div>
+          <div class="role-empty" id="roles-empty">
+            <span class="role-empty-icon" id="roles-empty-badge"><svg class="ui-icon" aria-hidden="true"><use id="roles-empty-icon" href="#icon-sparkles"/></svg></span>
+            <div>
+              <p class="role-empty-title" id="roles-empty-title" role="status"></p>
+              <p class="role-empty-message" id="roles-empty-message" hidden></p>
+              <a class="role-empty-action" id="roles-empty-action" href="#companies" hidden>Add company</a>
+              <a class="role-empty-action" id="roles-empty-scan-action" href="#companies" hidden>Scan career pages</a>
+            </div>
+          </div>
+          <div class="role-viewport" id="role-viewport" role="region" aria-label="Scrollable roles" tabindex="0" hidden>
+            <ul class="role-list" id="role-list"></ul>
+          </div>
+          <p class="dashboard-sr-only" id="role-results" role="status"></p>
+        </section>
+
+        <div class="dashboard-columns" id="stats-deadlines">
+          <section class="dashboard-panel dashboard-pipeline" aria-labelledby="pipeline-title" data-loading-panel aria-busy="true">
+            <div class="dashboard-panel-heading">
+              <h2 id="pipeline-title">Applications</h2>
+              <button type="button" class="button button--quiet dashboard-small-button view-all-button" id="open-applications-modal" disabled>View all</button>
+            </div>
+            <div class="pipeline-bar" id="pipeline-bar" role="img" aria-label="Application pipeline breakdown"></div>
+            <div class="pipeline-stages pipeline-stages--grid" id="pipeline-stages" role="group" aria-label="Open applications by stage">
+              <button type="button" class="pipeline-stage" data-stage="applied" disabled>
+                <span class="pipeline-stage-label"><i class="pipeline-dot" aria-hidden="true"></i>Applied</span>
+                <strong id="stage-count-applied">0</strong>
+                <span class="pipeline-stage-meta" id="stage-meta-applied">No roles yet</span>
+              </button>
+              <button type="button" class="pipeline-stage" data-stage="interview" disabled>
+                <span class="pipeline-stage-label"><i class="pipeline-dot" aria-hidden="true"></i>Interview</span>
+                <strong id="stage-count-interview">0</strong>
+                <span class="pipeline-stage-meta" id="stage-meta-interview">No roles yet</span>
+              </button>
+              <button type="button" class="pipeline-stage" data-stage="offer" disabled>
+                <span class="pipeline-stage-label"><i class="pipeline-dot" aria-hidden="true"></i>Offer</span>
+                <strong id="stage-count-offer">0</strong>
+                <span class="pipeline-stage-meta" id="stage-meta-offer">No roles yet</span>
+              </button>
+              <button type="button" class="pipeline-stage" data-stage="rejected" disabled>
+                <span class="pipeline-stage-label"><i class="pipeline-dot" aria-hidden="true"></i>Rejected</span>
+                <strong id="stage-count-rejected">0</strong>
+                <span class="pipeline-stage-meta" id="stage-meta-rejected">No roles yet</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="dashboard-panel dashboard-deadlines" aria-labelledby="deadlines-title" data-loading-panel aria-busy="true">
+            <div class="dashboard-panel-heading">
+              <h2 id="deadlines-title">Application deadlines</h2>
+            </div>
+            <div class="deadline-calendar" inert>
+              <div class="deadline-calendar-nav">
+                <button type="button" id="calendar-previous" class="workspace-icon-button" aria-label="Previous month" aria-controls="calendar-days" disabled><svg class="ui-icon" aria-hidden="true"><use href="#icon-left"/></svg></button>
+                <div class="deadline-calendar-picker">
+                  <select id="calendar-month" aria-label="Calendar month" disabled></select>
+                  <select id="calendar-year" aria-label="Calendar year" disabled></select>
+                </div>
+                <button type="button" id="calendar-next" class="workspace-icon-button" aria-label="Next month" aria-controls="calendar-days" disabled><svg class="ui-icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
+              </div>
+              <div id="calendar-weekdays" class="deadline-calendar-weekdays" aria-hidden="true"></div>
+              <div id="calendar-days" class="deadline-calendar-days" role="group" aria-label="Calendar days"></div>
+            </div>
+          </section>
+        </div>
+
+        <section id="companies" class="dashboard-panel" aria-labelledby="companies-title" data-loading-panel aria-busy="true">
+          <div class="dashboard-panel-heading">
+            <h2 id="companies-title" tabindex="-1">Companies</h2>
+            <div class="dashboard-actions">
+              <button class="button button--secondary" id="manage-companies" type="button" aria-controls="companies-modal" aria-expanded="false" disabled><svg class="ui-icon" aria-hidden="true"><use href="#icon-sliders"/></svg><span>Manage</span></button>
+              <button class="button button--secondary" type="button" id="add-company" aria-label="Add company" aria-controls="company-editor" aria-expanded="false" data-dashboard-action disabled><svg class="ui-icon" aria-hidden="true"><use href="#icon-plus"/></svg>Add</button>
+              <button class="button button--secondary" type="button" id="choose-company" aria-controls="company-editor" aria-expanded="false" data-dashboard-action disabled><svg class="ui-icon" aria-hidden="true"><use href="#icon-database"/></svg><span>Choose from database</span></button>
+              <button class="button button--primary" type="button" id="scan-all" data-dashboard-action disabled><svg class="ui-icon" aria-hidden="true"><use href="#icon-scan"/></svg>Scan all pages</button>
+            </div>
+          </div>
+          <div class="company-status-area" id="company-status-area">
+            <p class="dashboard-feedback-text" id="companies-feedback" role="status" hidden></p>
+          </div>
+          <ul class="dashboard-list workspace-skeleton loading-companies" aria-hidden="true">
+            <li class="dashboard-row dashboard-company-row loading-company"><i class="company-avatar"></i><div><span></span><span></span></div><span></span></li>
+            <li class="dashboard-row dashboard-company-row loading-company"><i class="company-avatar"></i><div><span></span><span></span></div><span></span></li>
+            <li class="dashboard-row dashboard-company-row loading-company"><i class="company-avatar"></i><div><span></span><span></span></div><span></span></li>
+          </ul>
+          <p class="dashboard-empty" id="companies-empty"></p>
+          <ul class="dashboard-list" id="company-list"></ul>
+        </section>
+
+        <section class="dashboard-panel dashboard-alerts" id="alerts" aria-labelledby="alerts-title" data-alerts-loading aria-busy="true">
+          <div>
+            <div class="dashboard-panel-heading">
+              <h2 id="alerts-title">Automatic alerts</h2>
+              <div class="dashboard-actions">
+                <label class="button button--secondary alert-schedule">
+                  <span>Scan schedule</span>
+                  <input class="alert-toggle" id="alert-enabled" type="checkbox" role="switch" disabled>
+                </label>
+                <button class="button button--secondary" id="test-alert" type="button" form="alert-form" disabled>Send test notification</button>
+                <button class="button button--primary" id="save-alerts" type="submit" form="alert-form" disabled>Save settings</button>
+              </div>
+            </div>
+          </div>
+          <div class="alerts-overview">
+            <dl class="dashboard-alerts-times" id="alert-times">
+              <div><dt>Next scheduled scan</dt><dd id="alert-next-run">&mdash;</dd></div>
+              <div><dt>Last scheduled scan</dt><dd id="alert-last-run">&mdash;</dd></div>
+            </dl>
+            <div class="alert-overview-status" id="alert-last-result" hidden>
+              <p class="alert-overview-title">Last scan result</p>
+              <p class="dashboard-feedback-text" id="alert-status" role="status"></p>
+            </div>
+          </div>
+          <form id="alert-form" class="dashboard-alert-form is-alerts-disabled">
+            <fieldset class="dashboard-alert-channels" aria-describedby="alert-config">
+              <legend>Delivery channels</legend>
+              <div class="dashboard-alert-options">
+                <label class="alert-channel-option">
+                  <img src="./assets/telegram.svg" width="28" height="28" alt="">
+                  <span>Telegram</span>
+                  <span class="alert-channel-state" aria-hidden="true"><span>Off</span><span>On</span></span>
+                  <input type="checkbox" name="channels" value="telegram" disabled>
+                </label>
+                <label class="alert-channel-option">
+                  <img src="./assets/gmail.svg" width="28" height="28" alt="">
+                  <span>Gmail</span>
+                  <span class="alert-channel-state" aria-hidden="true"><span>Off</span><span>On</span></span>
+                  <input type="checkbox" name="channels" value="gmail" disabled>
+                </label>
+              </div>
+            </fieldset>
+            <p class="dashboard-feedback-text alert-config" id="alert-config"></p>
+            <div class="alert-recipients">
+              <div class="auth-field telegram-recipient-field">
+                <div class="alert-field-header">
+                  <label for="alert-telegram-recipient">Telegram username</label>
+                  <span class="telegram-verified-badge" id="telegram-verified-badge" hidden>
+                    <svg class="ui-icon" aria-hidden="true"><use href="#icon-check"/></svg>
+                    <span>Verified</span>
+                  </span>
+                </div>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix" aria-hidden="true">@</span>
+                  <input id="alert-telegram-recipient" type="text" name="telegram_username" maxlength="32" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="username" disabled>
+                </div>
+                <div class="telegram-verify-bar" id="telegram-verify-bar" hidden>
+                  <span class="telegram-verify-text" id="telegram-verify-status">Send <code>/start</code> to the bot to verify</span>
+                  <button class="button button--secondary dashboard-small-button telegram-verify-action" id="start-telegram-verify" type="button" disabled>
+                    <span id="start-telegram-verify-label">Open bot &amp; verify</span>
+                    <svg class="ui-icon" aria-hidden="true"><use href="#icon-external"/></svg>
+                  </button>
+                </div>
+              </div>
+              <label class="auth-field">
+                <span>Recipient email</span>
+                <input type="email" name="email_recipient" maxlength="254" autocomplete="email" disabled>
+              </label>
+            </div>
+            <label class="auth-field alert-interval">
+              <span>Scan interval</span>
+              <select name="interval_hours" id="alert-interval" disabled>
+                <option value="24" selected>Every day</option>
+                <option value="48">Every 2 days</option>
+                <option value="72">Every 3 days</option>
+              </select>
+            </label>
+          </form>
+        </section>
+
+        <section class="dashboard-panel dashboard-usage" id="usage-limits" aria-labelledby="usage-title" tabindex="-1">
+          <div class="dashboard-panel-heading">
+            <h2 id="usage-title">Usage &amp; limits</h2>
+            <span class="dashboard-pill usage-note-pill">Automatic alerts not counted toward limits</span>
+          </div>
+          <div class="usage-limits-grid">
+            <article class="usage-limit-card" aria-labelledby="usage-companies-label">
+              <div class="usage-limit-header">
+                <span class="usage-limit-label" id="usage-companies-label">Tracked companies</span>
+                <strong class="usage-limit-value"><span id="usage-company-count">—</span> / <span id="usage-company-limit">20</span></strong>
+              </div>
+              <div class="usage-progress" aria-hidden="true">
+                <div class="usage-progress-fill" id="usage-company-bar"></div>
+              </div>
+              <p class="usage-limit-meta" id="usage-company-meta"></p>
+            </article>
+            <article class="usage-limit-card" aria-labelledby="usage-scans-label">
+              <div class="usage-limit-header">
+                <span class="usage-limit-label" id="usage-scans-label">Daily scans</span>
+                <strong class="usage-limit-value"><span id="usage-scan-used">—</span> / <span id="usage-scan-limit">0</span></strong>
+              </div>
+              <div class="usage-scan-ticks" id="usage-scan-ticks" aria-hidden="true"></div>
+              <p class="usage-limit-meta" id="usage-scan-meta"></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard-panel dashboard-activity" id="activity-section" aria-labelledby="activity-title" tabindex="-1" data-loading-panel aria-busy="true">
+          <div class="dashboard-panel-heading">
+            <h2 id="activity-title">Activity</h2>
+            <div class="activity-filter-group" data-sliding-pills role="group" aria-label="Filter activity log">
+              <span class="filter-pill-indicator" aria-hidden="true"></span>
+              <button type="button" class="activity-filter-pill" data-activity-filter="all" aria-pressed="true" disabled>All</button>
+              <button type="button" class="activity-filter-pill" data-activity-filter="scans" aria-pressed="false" disabled>Scans</button>
+              <button type="button" class="activity-filter-pill" data-activity-filter="applications" aria-pressed="false" disabled>Applications</button>
+              <button type="button" class="activity-filter-pill" data-activity-filter="alerts" aria-pressed="false" disabled>Alerts</button>
+            </div>
+          </div>
+          <dl class="activity-kpi-grid" aria-label="Tracker overview">
+            <div class="activity-kpi-card">
+              <dt>Found roles</dt>
+              <dd id="role-count">—</dd>
+              <span class="activity-kpi-meta" id="role-count-meta"></span>
+            </div>
+            <div class="activity-kpi-card">
+              <dt>Applications</dt>
+              <dd id="applied-count">—</dd>
+              <span class="activity-kpi-meta" id="applied-count-meta"></span>
+            </div>
+            <div class="activity-kpi-card">
+              <dt>Companies</dt>
+              <dd id="company-count">—</dd>
+              <span class="activity-kpi-meta" id="company-count-meta"></span>
+            </div>
+            <div class="activity-kpi-card">
+              <dt>Recent scans</dt>
+              <dd id="scan-count">—</dd>
+              <span class="activity-kpi-meta" id="scan-count-meta"></span>
+            </div>
+          </dl>
+          <div class="activity-feed-surface">
+            <p class="dashboard-empty activity-feed-empty" id="activity-feed-empty" hidden></p>
+            <ol class="activity-feed-list" id="activity-feed-list" hidden></ol>
+            <div class="activity-feed-actions" id="activity-feed-actions" hidden>
+              <button type="button" class="button button--quiet dashboard-small-button" id="activity-show-more" hidden>Show more</button>
+              <button type="button" class="button button--quiet dashboard-small-button" id="activity-show-less" hidden>Show less</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="workspace-dock-stack">
+    <aside class="status-toast" id="status-toast" role="status" aria-live="polite" hidden>
+      <div class="status-toast-header">
+        <span class="status-toast-icon" aria-hidden="true"><svg class="ui-icon"><use id="status-toast-icon" href="#icon-check-circle"/></svg></span>
+        <span class="status-toast-heading">
+          <span class="status-toast-label" id="status-toast-label">Status</span>
+          <span class="status-toast-title" id="status-toast-title"></span>
+        </span>
+        <button class="workspace-icon-button scan-dock-action" id="close-status-toast" type="button" aria-label="Dismiss notification">
+          <svg class="ui-icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <p class="status-toast-detail" id="status-toast-detail" hidden></p>
+    </aside>
+    <aside class="scan-dock" id="scan-dock" aria-label="Scan progress" hidden>
+    <header class="scan-dock-header" id="scan-dock-header" tabindex="-1">
+      <span class="scan-dock-icon" aria-hidden="true"><svg class="ui-icon"><use id="scan-dock-icon" href="#icon-scan"/></svg></span>
+      <span class="scan-dock-heading">
+        <span class="scan-dock-label" id="scan-dock-label">Scan progress</span>
+        <span id="scan-progress-title" role="status">Preparing scan</span>
+      </span>
+      <span id="scan-elapsed" class="scan-elapsed" aria-hidden="true">0s</span>
+      <button class="workspace-icon-button scan-dock-action scan-dock-toggle" id="toggle-scan-details" type="button"
+              aria-expanded="true" aria-controls="scan-details" aria-label="Collapse scan details">
+        <svg class="ui-icon" aria-hidden="true"><use href="#icon-down"/></svg>
+      </button>
+      <button class="workspace-icon-button scan-dock-action" id="close-scan-dock" type="button" aria-label="Close scan panel" hidden>
+        <svg class="ui-icon" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </header>
+    <div class="scan-progress-body" id="scan-details">
+      <div class="scan-progress-inner">
+        <ol class="scan-steps" id="scan-steps" aria-label="Scan stages"></ol>
+        <ul class="scan-log" id="scan-log" aria-label="Recent scan activity" hidden></ul>
+        <div class="scan-result" id="scan-result" hidden>
+          <dl class="scan-result-metrics" id="scan-result-metrics" aria-label="Scan totals"></dl>
+          <ul class="scan-result-notes" id="scan-result-notes" aria-label="Scan issues" hidden></ul>
+        </div>
+      </div>
+    </div>
+    <p class="scan-dock-status" id="scan-dock-status" role="status" hidden></p>
+    <div class="scan-dock-footer">
+      <div class="scan-progress-count" id="scan-progress-count" hidden>
+        <label for="scan-company-progress" id="scan-company-count"></label>
+        <progress id="scan-company-progress" value="0" max="1"></progress>
+      </div>
+      <button class="button button--quiet dashboard-small-button" id="cancel-scan" type="button" hidden>Stop scan</button>
+      <button class="button button--quiet dashboard-small-button" id="retry-scan-refresh" type="button" hidden>Retry refresh</button>
+    </div>
+  </aside>
+  </div>
+  <section class="deadline-popover" id="deadline-popover" role="region" aria-labelledby="deadline-popover-title" hidden>
+    <h3 id="deadline-popover-title"></h3>
+    <ul class="deadline-list" id="deadline-list" aria-labelledby="deadline-popover-title"></ul>
+  </section>
+</body>
+</html>

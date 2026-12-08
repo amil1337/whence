@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Whence</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png" sizes="512x512">
+  <link rel="stylesheet" href="./styles.css?v=auth-nav-4">
+  <script src="./api.js" defer></script>
+  <script src="./auth.js?v=session-5" defer></script>
+</head>
+<body class="auth-page">
+  <header>
+    <nav class="container navbar auth-nav" aria-label="Navigation">
+      <a class="brand" href="./index.html">
+        <img src="./assets/whence-mark.png" width="35" height="35" alt="">
+        <span>Whence</span>
+      </a>
+      <div class="nav-actions">
+        <a class="button button--primary" href="./index.html">Back to home</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-label="Account access">
+      <nav class="auth-modes" id="auth-modes" aria-label="Account options">
+        <a class="button" href="#sign-in" aria-current="page">Sign in</a>
+        <a class="button" href="#sign-up">Sign up</a>
+      </nav>
+
+      <ol class="auth-steps" id="auth-steps" aria-label="Sign up progress" hidden>
+        <li class="auth-step" data-step="1" data-state="active"><span>1</span><b>Account</b></li>
+        <li class="auth-step" data-step="2" data-state="upcoming"><span>2</span><b>Fields</b></li>
+        <li class="auth-step" data-step="3" data-state="upcoming"><span>3</span><b>Verify</b></li>
+      </ol>
+
+      <div class="auth-header">
+        <h1 id="auth-title">Welcome back</h1>
+        <p class="auth-subtitle" id="auth-subtitle">Sign in to your internship tracker.</p>
+      </div>
+
+      <form class="auth-form" id="auth-form" method="post">
+        <div class="auth-panel" id="auth-panel-credentials">
+          <div class="auth-name-fields" data-sign-up-only hidden>
+            <label class="auth-field">
+              <span>First name</span>
+              <input type="text" name="first_name" autocomplete="given-name" maxlength="80" required disabled>
+            </label>
+            <label class="auth-field">
+              <span>Last name</span>
+              <input type="text" name="last_name" autocomplete="family-name" maxlength="80" required disabled>
+            </label>
+          </div>
+          <label class="auth-field" id="auth-email-field">
+            <span>Email address</span>
+            <input id="auth-email" type="email" name="email" autocomplete="username" maxlength="254" required>
+          </label>
+          <div class="auth-field" id="auth-password-group">
+            <div class="auth-password-heading">
+              <label for="auth-password" id="auth-password-label">Password</label>
+              <a class="auth-text-link" id="auth-forgot-link" href="#forgot-password">Forgot password?</a>
+            </div>
+            <div class="auth-password-field">
+              <input id="auth-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+              <button id="auth-password-toggle" class="button button--quiet" type="button" aria-controls="auth-password" hidden>Show</button>
+            </div>
+            <small class="auth-hint" id="auth-password-hint" hidden>Use at least 8 characters.</small>
+          </div>
+        </div>
+
+        <div class="auth-panel" id="auth-panel-fields" hidden>
+          <div class="auth-panel-meta">
+            <span id="auth-fields-label">Target internship fields</span>
+            <span class="auth-fields-count" id="auth-fields-count">All fields</span>
+          </div>
+          <div class="auth-field-options" id="auth-target-fields" role="group" aria-labelledby="auth-fields-label">
+            <button type="button" class="button auth-field-chip" data-target-field="software" aria-pressed="false">Software &amp; IT</button>
+            <button type="button" class="button auth-field-chip" data-target-field="ai_data" aria-pressed="false">AI &amp; Data</button>
+            <button type="button" class="button auth-field-chip" data-target-field="hardware" aria-pressed="false">Hardware &amp; Engineering</button>
+            <button type="button" class="button auth-field-chip" data-target-field="design" aria-pressed="false">Architecture &amp; Design</button>
+            <button type="button" class="button auth-field-chip" data-target-field="business" aria-pressed="false">Business &amp; Product</button>
+            <button type="button" class="button auth-field-chip" data-target-field="marketing" aria-pressed="false">Marketing &amp; Social Media</button>
+            <button type="button" class="button auth-field-chip" data-target-field="finance" aria-pressed="false">Finance &amp; Accounting</button>
+            <button type="button" class="button auth-field-chip" data-target-field="other" aria-pressed="false">HR, Legal &amp; Other</button>
+          </div>
+          <label class="auth-field">
+            <span>Other fields <small class="auth-hint">(optional, comma-separated)</small></span>
+            <input id="auth-custom-fields" type="text" maxlength="200" placeholder="e.g. Cybersecurity, Law, Frontend" disabled>
+          </label>
+          <small class="auth-hint">Leave empty to track all fields. You can change this anytime in Profile &rarr; Settings.</small>
+        </div>
+
+        <div class="auth-panel" id="auth-panel-verify" hidden>
+          <div class="auth-verify-banner">
+            <div class="auth-verify-target">
+              <small>Code sent to</small>
+              <strong id="auth-verify-email"></strong>
+            </div>
+            <button class="auth-text-button" id="auth-change-email" type="button">Change</button>
+          </div>
+          <label class="auth-field">
+            <span>6-digit verification code</span>
+            <input id="auth-verify-code" class="auth-code-input" name="verification_code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" disabled>
+          </label>
+          <div class="auth-verify-footer">
+            <small class="auth-hint">Check your inbox and spam folder. Expires in 10 minutes.</small>
+            <button class="auth-text-button" id="auth-resend-code" type="button">Resend code</button>
+          </div>
+        </div>
+
+        <div class="auth-step-actions">
+          <button class="button button--secondary auth-step-back" id="auth-step-back" type="button" hidden>Back</button>
+          <button class="button button--primary auth-submit" id="auth-submit" type="submit" disabled>Sign in</button>
+        </div>
+        <p class="auth-status" id="auth-status" role="status"></p>
+        <a class="auth-text-link auth-back-to-sign-in" id="auth-back-link" href="#sign-in" hidden>Back to sign in</a>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

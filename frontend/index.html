@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whence</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png" sizes="512x512">
+  <link rel="stylesheet" href="./styles.css?v=landing-8">
+  <link rel="stylesheet" href="./dashboard.css?v=workspace-100">
+  <script src="./navigation.js?v=session-1" defer></script>
+</head>
+<body>
+  <svg class="mock-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24"><path d="M4 21h16M7 21V6l10-3v18M10 9h1m2.5 0h1M10 13h1m2.5 0h1M10 17h1m2.5 0h1"/></symbol>
+    <symbol id="icon-scan" viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v3m11-5h3a2 2 0 0 1 2 2v3M4 15v3a2 2 0 0 0 2 2h3m11-5v3a2 2 0 0 1-2 2h-3M4 12h16"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9.4"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M7.5 3v5m9-5v5m-13 2.5h17"/></symbol>
+  </svg>
+  <header>
+    <nav class="container navbar" aria-label="Main navigation">
+      <a class="brand" href="./index.html">
+        <img src="./assets/whence-mark.png" width="35" height="35" alt="">
+        <span>Whence</span>
+      </a>
+
+      <button class="nav-toggle button button--secondary" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#guide">Guide</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://amil-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a class="button button--quiet" href="./auth.html#sign-in">Sign in</a>
+          <a class="button button--primary" href="./auth.html#sign-up">Get started</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+  <div class="container-wide landing">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 class="hero-title" id="hero-title" aria-label="What if the internship hunt happened in the background?">
+        <span class="hero-title-line" aria-hidden="true">
+          <span class="hero-word" style="--word-index: 0">What</span>
+          <span class="hero-word" style="--word-index: 1">if</span>
+          <span class="hero-word" style="--word-index: 2">the</span>
+          <span class="hero-phrase">
+            <span class="hero-word" style="--word-index: 3">internship</span>
+            <span class="hero-word" style="--word-index: 4">hunt</span>
+          </span>
+        </span>
+        <span class="hero-title-line" aria-hidden="true">
+          <span class="hero-word" style="--word-index: 5">happened</span>
+          <span class="hero-word" style="--word-index: 6">in</span>
+          <span class="hero-word" style="--word-index: 7">the</span>
+          <span class="hero-word" style="--word-index: 8">background?</span>
+        </span>
+      </h1>
+
+      <p class="hero-description">Track your favorite career pages and get notified when new internships are found.</p>
+
+      <div class="hero-actions">
+        <a class="button button--primary" href="./auth.html#sign-up">Get started</a>
+        <a class="button button--secondary" href="#guide">Guide</a>
+      </div>
+
+      <p class="hero-note">Track a limited number of companies* completely free.</p>
+    </section>
+    <div class="showcase" role="img" aria-label="Three iPhone 15 Pro screens show the three Whence internship alerts in Gmail, four Whence Telegram notifications, and the Whence dashboard with found roles and applications.">
+      <svg class="icon-definitions" aria-hidden="true"><defs><symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6-4.3-4.2 6-.9Z"/></symbol>
+<symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="ic-video" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3"/></symbol>
+<symbol id="ic-pen" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20l-5 1Z"/></symbol>
+<symbol id="ic-camera" viewBox="0 0 24 24">
+  <path fill="currentColor" fill-rule="evenodd" d="M8 5.3 9.1 3.6q.4-.7 1.4-.7h3q1 0 1.4.7L16 5.3h3.8q2.2 0 2.2 2.3v10.1q0 2.3-2.2 2.3H4.2Q2 20 2 17.7V7.6q0-2.3 2.2-2.3Zm4 3.1a4.3 4.3 0 1 0 0 8.6 4.3 4.3 0 1 0 0-8.6Zm0 1.7a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 1 1 0-5.2Zm6.7-2.9a.85.85 0 1 0 0 1.7.85.85 0 1 0 0-1.7Z"/>
+</symbol>
+<symbol id="ic-light" viewBox="0 0 24 24">
+  <path fill="currentColor" fill-rule="evenodd" d="M7 1h10v2.5H7Zm.2 4h9.6c0 2.7-1 4.1-2.2 5.6-.5.7-.7 1.4-.7 2.1v8a1.9 1.9 0 0 1-3.8 0v-8c0-.7-.2-1.4-.7-2.1C8.2 9.1 7.2 7.7 7.2 5Zm4.8 8.2a.85.85 0 1 0 0 1.7.85.85 0 1 0 0-1.7Z"/>
+</symbol>
+<symbol id="ic-tg" viewBox="0 0 24 24"><path fill="#fff" stroke="none" d="m3 11 17-7q1-.4.7 1l-2.8 14q-.2 1-1.2.4L12 16l-2 2 .4-4.3 7-6.3-9 5.3-5.4-1.3z"/></symbol>
+<symbol id="ic-gmail" viewBox="0 0 24 24"><path fill="#4285f4" d="M1 5h4v15H1z"/><path fill="#34a853" d="M19 5h4v15h-4z"/><path fill="#ea4335" d="m1 4 3-.6 8 6 8-6 3 .6v5L12 17 1 9z"/><path fill="#fbbc04" d="M19 5l2-1.5q2-1 2 1v4l-4 3z"/></symbol></defs></svg>
+      <div class="device-row" aria-hidden="true">
+        <div class="device inbox"><i class="keys" aria-hidden="true"></i><div class="screen"><div class="island"></div><div class="phone-status"><span>11:44</span><svg class="ios-status-icons" viewBox="0 0 54 14" aria-hidden="true">
+  <path d="M1 10h2.7v3H1zm4.1-2h2.7v5H5.1zm4.1-2h2.7v7H9.2zm4.1-2h2.7v9h-2.7z" fill="currentColor"/>
+  <path d="M19 5.1a9.5 9.5 0 0 1 13.5 0l-1.8 1.8a7 7 0 0 0-9.9 0zm3.4 3.3a4.7 4.7 0 0 1 6.7 0l-3.4 4z" fill="currentColor"/>
+  <rect x="34.5" y="3.4" width="16" height="8.2" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="36.1" y="5" width="12.8" height="5" rx=".9" fill="currentColor"/>
+  <path d="M52.2 6.3v2.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+</svg></div><div class="mail-search"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-menu"/></svg><span>Search in mail</span><b>J</b></div>
+<div class="mail-row"><i><img src="./assets/whence-mark.png" alt=""></i><div><strong>Whence</strong><b>New internship at Linear</b><small>Product Design Intern · Summer 2027</small></div><time>11:44</time><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star"/></svg></div>
+<div class="mail-row"><i><img src="./assets/whence-mark.png" alt=""></i><div><strong>Whence</strong><b>New internship at Notion</b><small>Software Engineer Intern · Summer 2027</small></div><time>10:12</time><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star"/></svg></div>
+<div class="mail-row"><i><img src="./assets/whence-mark.png" alt=""></i><div><strong>Whence</strong><b>New internship at Figma</b><small>UX Research Intern · Fall 2027</small></div><time>9:05</time><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star"/></svg></div>
+<p class="mail-end-state">No more emails for now.</p>
+<div class="compose"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pen"/></svg> Compose</div><div class="mail-tabs"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-mail"/></svg><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-video"/></svg></div><div class="home-bar"></div></div></div>
+        <div class="device lock"><i class="keys" aria-hidden="true"></i><div class="screen"><div class="island"></div><div class="phone-status"><span></span><svg class="ios-status-icons" viewBox="0 0 54 14" aria-hidden="true">
+  <path d="M1 10h2.7v3H1zm4.1-2h2.7v5H5.1zm4.1-2h2.7v7H9.2zm4.1-2h2.7v9h-2.7z" fill="currentColor"/>
+  <path d="M19 5.1a9.5 9.5 0 0 1 13.5 0l-1.8 1.8a7 7 0 0 0-9.9 0zm3.4 3.3a4.7 4.7 0 0 1 6.7 0l-3.4 4z" fill="currentColor"/>
+  <rect x="34.5" y="3.4" width="16" height="8.2" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="36.1" y="5" width="12.8" height="5" rx=".9" fill="currentColor"/>
+  <path d="M52.2 6.3v2.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+</svg></div><div class="glass-lobe upper"></div><div class="glass-lobe lower"></div><div class="lock-date">Wed Oct 8</div>
+<svg class="lock-time" viewBox="0 0 152 85" aria-hidden="true">
+  <defs>
+    <linearGradient id="clock-glass" x1="0" y1="0" x2=".32" y2="1">
+      <stop stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".28" stop-color="#dcfcff" stop-opacity=".76"/>
+      <stop offset=".56" stop-color="#9adce5" stop-opacity=".62"/>
+      <stop offset=".79" stop-color="#b6eaf0" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#efffff" stop-opacity=".91"/>
+    </linearGradient>
+    <linearGradient id="clock-glass-edge" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff" stop-opacity=".96"/>
+      <stop offset=".38" stop-color="#f2ffff" stop-opacity=".64"/>
+      <stop offset=".65" stop-color="#77c8d4" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ebfeff" stop-opacity=".82"/>
+    </linearGradient>
+    <path id="clock-one" d="M10 8 20 0H29V85H20.5V9L10 17Z"/>
+    <path id="clock-four" d="M87.5 0H101.5V61H106V68H101.5V85H93V68H73V61ZM93 10 81 61H93Z"/>
+  </defs>
+  <g transform="translate(7.6 0) scale(.9 1)" fill="url(#clock-glass)" fill-rule="evenodd" stroke="url(#clock-glass-edge)" stroke-width="1.05" stroke-linejoin="round">
+    <use href="#clock-one"/><use href="#clock-one" x="24"/>
+    <circle class="clock-dot-top" cx="64" cy="24" r="5.2"/>
+    <circle class="clock-dot-bottom" cx="64" cy="61" r="5.2"/>
+    <use href="#clock-four"/><use href="#clock-four" x="36.5"/>
+  </g>
+</svg>
+<div class="alert-card">
+  <i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-tg"/></svg></i>
+  <div><strong>Whence</strong><time>now</time><b>New internship at Linear</b><span>Product Design Intern · Summer 2027</span></div>
+</div>
+<div class="alert-card alert-card--second">
+  <i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-tg"/></svg></i>
+  <div><strong>Whence</strong><time>2m</time><b>New internship at Notion</b><span>Software Engineer Intern · Summer 2027</span></div>
+</div>
+<div class="alert-card alert-card--third">
+  <i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-tg"/></svg></i>
+  <div><strong>Whence</strong><time>5m</time><b>New internship at Figma</b><span>UX Research Intern · Fall 2027</span></div>
+</div>
+<div class="alert-card alert-card--fourth">
+  <i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-tg"/></svg></i>
+  <div><strong>Whence</strong><time>8m</time><b>New internship at Commencis</b><span>Cloud Sales Intern · Summer 2027</span></div>
+</div>
+<div class="lock-tools"><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-light"/></svg></i><i><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-camera"/></svg></i></div><div class="home-bar"></div></div></div>
+        <div class="device tracker"><i class="keys" aria-hidden="true"></i><div class="screen"><div class="island"></div><div class="phone-status"><span>11:44</span><svg class="ios-status-icons" viewBox="0 0 54 14" aria-hidden="true">
+  <path d="M1 10h2.7v3H1zm4.1-2h2.7v5H5.1zm4.1-2h2.7v7H9.2zm4.1-2h2.7v9h-2.7z" fill="currentColor"/>
+  <path d="M19 5.1a9.5 9.5 0 0 1 13.5 0l-1.8 1.8a7 7 0 0 0-9.9 0zm3.4 3.3a4.7 4.7 0 0 1 6.7 0l-3.4 4z" fill="currentColor"/>
+  <rect x="34.5" y="3.4" width="16" height="8.2" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="36.1" y="5" width="12.8" height="5" rx=".9" fill="currentColor"/>
+  <path d="M52.2 6.3v2.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+</svg></div>
+<svg class="phone-workspace" viewBox="0 0 360 690" aria-hidden="true" focusable="false">
+  <foreignObject width="360" height="690">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="dashboard-page dash-mock phone-dashboard" inert>
+      <div class="phone-navbar"><span class="brand"><img src="./assets/whence-mark.png" alt="">Whence</span><span class="workspace-icon-button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-menu"/></svg></span></div>
+      <div class="phone-overview">
+        <div class="dashboard-greeting">Hello, Jamie <img class="greeting-wave" src="./assets/wave-hand-ios-26.4.png" alt=""></div>
+        <div class="dashboard-panel">
+          <div class="mock-roles-head"><strong class="mock-title">Found roles</strong><span class="button button--quiet dashboard-small-button view-all-button">View all</span></div>
+          <div class="activity-filter-group mock-filters"><span class="activity-filter-pill">All roles</span><span class="activity-filter-pill">Unread</span><span class="activity-filter-pill">Applied</span></div>
+          <div class="mock-roles">
+            <div class="role-card" data-tone="0">
+              <div class="role-card-top"><span class="role-company">Linear</span><div class="role-card-controls"><span class="role-unread">New</span><span class="role-status-select">Not applied</span></div></div>
+              <h3><span>Product Design Intern</span></h3>
+              <p class="role-card-location">Remote</p>
+              <time class="role-card-found">Found Oct 8</time>
+              <div class="role-card-bottom"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="ui-icon role-external"><use href="#icon-external"/></svg><span>Due Oct 30</span></div>
+            </div>
+            <div class="role-card" data-tone="2">
+              <div class="role-card-top"><span class="role-company">Notion</span><div class="role-card-controls"><span class="role-status-select">Not applied</span></div></div>
+              <h3><span>Software Engineer Intern</span></h3>
+              <p class="role-card-location">Remote</p>
+              <time class="role-card-found">Found Oct 8</time>
+              <div class="role-card-bottom"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="ui-icon role-external"><use href="#icon-external"/></svg><span>Due Oct 30</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-panel">
+          <div class="mock-roles-head"><strong class="mock-title">Applications</strong><span class="button button--quiet dashboard-small-button view-all-button">View all</span></div>
+          <div class="pipeline-bar"><span class="pipeline-bar-segment" data-stage="applied" style="flex: 3"></span><span class="pipeline-bar-segment" data-stage="interview" style="flex: 1"></span><span class="pipeline-bar-segment" data-stage="offer" style="flex: 1"></span></div>
+          <div class="pipeline-stages">
+            <div class="pipeline-stage" data-stage="applied"><span class="pipeline-stage-label"><i class="pipeline-dot"></i>Applied</span><strong>3</strong></div>
+            <div class="pipeline-stage" data-stage="interview"><span class="pipeline-stage-label"><i class="pipeline-dot"></i>Interview</span><strong>1</strong></div>
+            <div class="pipeline-stage" data-stage="offer"><span class="pipeline-stage-label"><i class="pipeline-dot"></i>Offer</span><strong>1</strong></div>
+            <div class="pipeline-stage" data-stage="rejected"><span class="pipeline-stage-label"><i class="pipeline-dot"></i>Rejected</span><strong>0</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </foreignObject>
+</svg><div class="home-bar"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="about container" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">Keep an eye on the companies you care about.</h2>
+
+    <div class="about-grid">
+      <article class="about-card">
+        <div class="about-visual about-visual--dash" aria-hidden="true" inert>
+          <div class="dash-mock dashboard-page">
+            <div class="dashboard-panel">
+              <div class="mock-roles-head"><strong class="mock-title">Companies</strong><span class="button button--secondary dashboard-small-button">+ Add</span></div>
+              <div class="dashboard-row dashboard-company-row">
+                <span class="company-avatar"><svg class="ui-icon"><use href="#icon-building"/></svg><img class="company-avatar-logo" data-loaded src="./assets/commencis-logo.jpg" alt=""></span>
+                <div><h3>Commencis</h3><p class="dashboard-row-meta">commencis.com</p></div>
+                <div class="dashboard-company-actions"><span class="button button--quiet dashboard-small-button company-scan-action"><svg class="ui-icon"><use href="#icon-scan"/></svg>Scan</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h3>Follow a career page</h3>
+        <p>Save the job listings page for each company you’d like to intern at.</p>
+      </article>
+
+      <article class="about-card">
+        <div class="about-visual about-visual--dash" aria-hidden="true" inert>
+          <div class="dash-mock dashboard-page">
+            <div class="dashboard-panel">
+              <div class="mock-scan-head"><span class="scan-dock-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-scan"/></svg></span><span class="scan-dock-heading"><span class="scan-dock-label">Scan progress</span><strong>Commencis</strong></span><span class="scan-elapsed">8s</span></div>
+              <ol class="scan-steps">
+                <li class="scan-step" data-state="done"><span class="scan-step-marker"><svg class="ui-icon"><use href="#icon-check"/></svg></span><div><div class="scan-step-title">Reading the career page</div></div></li>
+                <li class="scan-step" data-state="done"><span class="scan-step-marker"><svg class="ui-icon"><use href="#icon-check"/></svg></span><div><div class="scan-step-title">Checking internship listings</div></div></li>
+                <li class="scan-step" data-state="active"><span class="scan-step-marker"></span><div><div class="scan-step-title">Saving company results</div></div></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <h3>Find internships</h3>
+        <p>Whence scans your saved pages for roles that match what you’re looking for.</p>
+      </article>
+
+      <article class="about-card">
+        <div class="about-visual about-visual--dash" aria-hidden="true" inert>
+          <div class="dash-mock dashboard-page">
+            <div class="dashboard-panel">
+              <div class="mock-roles-head"><strong class="mock-title">Delivery channels</strong></div>
+              <div class="dashboard-alert-options">
+                <label class="alert-channel-option"><img src="./assets/telegram.svg" width="28" height="28" alt=""><span>Telegram</span><span class="alert-channel-state"><span>Off</span><span>On</span></span><input type="checkbox" checked tabindex="-1"></label>
+                <label class="alert-channel-option"><img src="./assets/gmail.svg" width="28" height="28" alt=""><span>Gmail</span><span class="alert-channel-state"><span>Off</span><span>On</span></span><input type="checkbox" checked tabindex="-1"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h3>Get an alert</h3>
+        <p>See new matches in your email or on Telegram.</p>
+      </article>
+
+      <article class="about-card about-card--wide">
+        <div>
+          <h3>See what’s new</h3>
+          <p>The tracker keeps matches from all your saved companies in one place and marks new finds.</p>
+        </div>
+        <div class="about-visual about-visual--dash" aria-hidden="true" inert>
+          <div class="dash-mock dashboard-page">
+            <div class="mock-roles-head"><strong class="mock-title">Found roles</strong></div>
+            <div class="mock-roles">
+            <div class="role-card" data-tone="3">
+              <div class="role-card-top">
+                <span class="role-company">Commencis</span>
+                <div class="role-card-controls"><span class="role-unread">New</span><span class="role-status-select">Not applied</span></div>
+              </div>
+              <h3><span>Cloud Sales Intern</span></h3>
+              <p class="role-card-location">Istanbul, Türkiye</p>
+              <time class="role-card-found">Found Dec 7</time>
+              <div class="role-card-bottom"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="ui-icon role-external" aria-hidden="true"><use href="#icon-external"/></svg><span>Due Dec 20</span></div>
+            </div>
+            <div class="role-card" data-tone="2">
+              <div class="role-card-top">
+                <span class="role-company">Stripe</span>
+                <div class="role-card-controls"><span class="role-status-select">Not applied</span></div>
+              </div>
+              <h3><span>Product Design Intern</span></h3>
+              <p class="role-card-location">Dublin, Ireland</p>
+              <time class="role-card-found">Found Dec 5</time>
+              <div class="role-card-bottom"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="ui-icon role-external" aria-hidden="true"><use href="#icon-external"/></svg><span>Deadline not found</span></div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="about-card about-card--wide">
+        <div>
+          <h3>Open the original posting</h3>
+          <p>Go straight to the company’s job page to read the details and apply.</p>
+        </div>
+        <div class="about-visual about-visual--dash" aria-hidden="true" inert>
+          <div class="dash-mock dashboard-page">
+            <div class="posting-preview">
+              <div class="posting-address">commencis.com/careers <svg class="ui-icon"><use href="#icon-external"/></svg></div>
+              <div class="posting-content">
+                <img src="./assets/commencis-logo.jpg" width="38" height="38" alt="">
+                <strong>Cloud Sales Intern</strong>
+                <span>Istanbul, Türkiye</span>
+                <span class="button button--primary dashboard-small-button">Apply now <svg class="ui-icon"><use href="#icon-external"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="about-details">
+      <p>Keeping up with internship openings means revisiting the same company career pages again and again. Whence lets you save the companies you’re interested in and brings their internship listings together in one tracker. New roles are marked so you can spot what has changed, check the details, and follow the link to the company’s original posting to apply. Previous listings stay alongside new finds, making it easier to keep track of opportunities and where they came from.</p>
+    </div>
+  </section>
+  <section class="guide container" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Get better results from career pages.</h2>
+    <div class="guide-layout">
+      <ol class="guide-steps">
+        <li id="guide-step-1" aria-current="step">
+          <h3>Start with the list of openings</h3>
+          <p>If a careers page introduces the team, follow “View open roles.” Save the address of the page where you can see job titles, even if it opens on a separate hiring board.</p>
+        </li>
+        <li>
+          <h3>Narrow the list to internships</h3>
+          <p>Look under “Employment type” for an internship filter. Add a location if you have a city in mind. If the site has no filters, the full list works too.</p>
+        </li>
+        <li>
+          <h3>Check what the link remembers</h3>
+          <p>Open the filtered link in a private tab. If the same roles appear, save that link in Whence. If the filters reset, save the public openings page.</p>
+        </li>
+        <li>
+          <h3>Read the first scan</h3>
+          <p>Your first scan shows internships already on the page. Later scans flag new finds. If you expected a role and the list is empty, the scan summary can tell you whether Whence could read the full page.</p>
+        </li>
+      </ol>
+      <div class="guide-stage" aria-hidden="true" inert>
+        <div class="guide-window">
+          <div class="guide-address"><img src="./assets/whence-mark.png" width="20" height="20" alt="">Whence <span>/</span> <strong>Add company</strong></div>
+          <div class="guide-example">
+            <div class="dash-mock dashboard-page">
+              <div class="mock-form">
+                <div class="dashboard-editor-heading"><strong class="mock-title">Add company</strong><div class="segmented-control company-editor-modes"><button type="button" aria-pressed="true" tabindex="-1">Single add</button><button type="button" aria-pressed="false" tabindex="-1">Bulk add</button></div></div>
+                <label class="auth-field"><span>Company name</span><input type="text" value="Commencis" readonly tabindex="-1"></label>
+                <div class="auth-field"><span>Career page URL</span><span class="mock-url">https://commencis.com/<wbr>careers</span></div>
+
+                <div class="dashboard-inline-actions"><span class="button button--quiet">Cancel</span><span class="button button--primary">Add</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-example" hidden>
+            <div class="dash-mock dashboard-page">
+              <div class="dashboard-panel career-filter-preview">
+                <div class="career-board-heading">
+                  <img src="./assets/commencis-logo.jpg" width="36" height="36" alt="">
+                  <div><small>Commencis Careers</small><strong class="mock-title">Open positions</strong></div>
+                </div>
+                <div class="career-filter-fields">
+                  <div><small>Employment type</small><span>Internship <i></i></span></div>
+                  <div><small>Location</small><span>Istanbul <i></i></span></div>
+                </div>
+                <div class="career-result"><strong>Cloud Sales Intern</strong><small>Istanbul · Internship</small></div>
+                <div class="career-result"><strong>Data Intern</strong><small>Istanbul · Internship</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-example" hidden>
+            <div class="dash-mock dashboard-page">
+              <div class="dashboard-panel">
+                <div class="mock-roles-head"><strong class="mock-title">Companies</strong><span class="button button--secondary dashboard-small-button">+ Add</span></div>
+                <div class="dashboard-row dashboard-company-row">
+                  <span class="company-avatar"><svg class="ui-icon"><use href="#icon-building"/></svg><img class="company-avatar-logo" data-loaded src="./assets/commencis-logo.jpg" alt=""></span>
+                  <div><h3>Commencis</h3><p class="dashboard-row-meta">commencis.com · Never scanned</p><p class="dashboard-row-meta">intern, istanbul</p></div>
+                  <div class="dashboard-company-actions"><span class="button button--quiet dashboard-small-button company-scan-action"><svg class="ui-icon"><use href="#icon-scan"/></svg>Scan</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-example" hidden>
+            <div class="dash-mock dashboard-page">
+              <div class="mock-roles-head"><strong class="mock-title">Found roles</strong><span class="button button--quiet dashboard-small-button view-all-button">View all</span></div>
+              <div class="activity-filter-group mock-filters"><span class="activity-filter-pill">All roles</span><span class="activity-filter-pill">Unread</span><span class="activity-filter-pill">Applied</span></div>
+              <div class="mock-roles">
+                <div class="role-card" data-tone="3">
+              <div class="role-card-top">
+                <span class="role-company">Commencis</span>
+                <div class="role-card-controls"><span class="role-unread">New</span><span class="role-status-select">Not applied</span></div>
+              </div>
+              <h3><span>Cloud Sales Intern</span></h3>
+              <p class="role-card-location">Istanbul, Türkiye</p>
+              <time class="role-card-found">Found Dec 7</time>
+              <div class="role-card-bottom"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="ui-icon role-external" aria-hidden="true"><use href="#icon-external"/></svg><span>Due Dec 20</span></div>
+            </div>
+                <div class="role-card" data-tone="1">
+              <div class="role-card-top">
+                <span class="role-company">Commencis</span>
+                <div class="role-card-controls"><span class="role-status-select">Not applied</span></div>
+              </div>
+              <h3><span>Data Intern</span></h3>
+              <p class="role-card-location">Istanbul, Türkiye</p>
+              <time class="role-card-found">Found Dec 7</time>
+              <div class="role-card-bottom"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="ui-icon role-external" aria-hidden="true"><use href="#icon-external"/></svg><span>Deadline not found</span></div>
+            </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="guide-note">Whence can’t guarantee that every listing from every company will be found. Career pages vary, and some listings may not be accessible to the tracker.</p>
+  </section>
+
+  <section class="container-wide pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="container">
+      <h2 id="pricing-title">Start tracking for free.</h2>
+
+      <div class="pricing-grid">
+        <article class="pricing-card pricing-card--free">
+          <h3>Free</h3>
+          <p class="pricing-price">$0</p>
+          <ul>
+            <li>Track up to 20 companies</li>
+            <li>Run a scan to find internships</li>
+            <li>See new finds in your tracker</li>
+          </ul>
+          <a class="button button--primary" href="./auth.html#sign-up">Get started</a>
+        </article>
+
+        <article class="pricing-card pricing-card--capacity">
+          <h3>More companies</h3>
+          <p class="pricing-status">Under consideration</p>
+          <p>Follow a longer list of career pages as you broaden your internship search.</p>
+        </article>
+
+        <article class="pricing-card pricing-card--frequency">
+          <h3>More frequent checks</h3>
+          <p class="pricing-status">Under consideration</p>
+          <p>Check career pages more often during busy recruiting periods.</p>
+        </article>
+      </div>
+
+      <p class="pricing-note">*Whence is free to use today. I’m considering paid options for tracking more companies and checking career pages more often. I haven’t decided on pricing or paid plans yet.</p>
+    </div>
+  </section>
+
+  <section class="container faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Frequently asked questions</h2>
+
+    <div class="faq-grid">
+      <div class="faq-column">
+        <details name="faq-pages">
+          <summary>Which link should I save?</summary>
+          <p>Use the public page that lists the company’s open roles. If the company uses a separate hiring board, save the link to the listings there.</p>
+        </details>
+        <details name="faq-pages">
+          <summary>Can I save a filtered careers page?</summary>
+          <p>Yes, if the filters stay selected when you open the link in a private tab. If they reset, save the main openings page.</p>
+        </details>
+        <details name="faq-pages">
+          <summary>How many companies can I track for free?</summary>
+          <p>The Free plan lets you track up to 20 companies.</p>
+        </details>
+        <details name="faq-pages">
+          <summary>Can I change the keywords for a company?</summary>
+          <p>Yes. Add optional keywords when you save a company, or edit them later to include other roles you’re looking for.</p>
+        </details>
+        <details name="faq-pages">
+          <summary>Can I add more than one company at a time?</summary>
+          <p>Yes. Use Bulk Add to enter several companies and their career page links together.</p>
+        </details>
+      </div>
+
+      <div class="faq-column">
+        <details name="faq-results">
+          <summary>What shows up in my first scan?</summary>
+          <p>The first scan shows the internships Whence finds on the page. Later scans flag newly found roles so you can tell what changed.</p>
+        </details>
+        <details name="faq-results">
+          <summary>What if a scan comes back empty?</summary>
+          <p>Check the scan summary. It can tell you whether Whence reached the end of the listings it could read or stopped partway through.</p>
+        </details>
+        <details name="faq-results">
+          <summary>Where do I apply?</summary>
+          <p>Open the original listing from your tracker. It takes you to the company’s job page, where you can read the full details and apply.</p>
+        </details>
+        <details name="faq-results">
+          <summary>How can I check for new listings?</summary>
+          <p>Scan one company to check its career page, or use Scan All Now to check all saved companies in sequence.</p>
+        </details>
+        <details name="faq-results">
+          <summary>Can I remove a company and its saved listings?</summary>
+          <p>Yes. Delete a company from the tracker to remove it along with its saved roles.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer class="container-wide site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="site-footer-main">
+        <a class="site-footer-brand" href="./index.html" aria-label="Whence home">
+          <img src="./assets/whence-mark.png" width="35" height="35" alt="">
+          <span>Whence</span>
+        </a>
+        <p class="site-footer-description">Keep track of internship openings from the companies you’re interested in.</p>
+
+        <nav class="site-footer-links" aria-label="Footer navigation">
+          <div class="site-footer-column">
+            <h2>Explore</h2>
+            <a href="#about">About</a>
+            <a href="#guide">Guide</a>
+            <a href="#pricing">Pricing</a>
+          </div>
+          <div class="site-footer-column">
+            <h2>More</h2>
+            <a href="#faq">FAQ</a>
+            <a href="https://amil-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer">Contact</a>
+            <a href="./auth.html#sign-in">Dashboard</a>
+          </div>
+        </nav>
+      </div>
+      <div class="site-footer-bottom">
+        <p>© 2026 Whence</p>
+        <a href="https://amil-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer">Made by Amil</a>
+      </div>
+      <svg class="site-footer-wordmark" viewBox="15.625 0 3319.53 690" width="100%" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="footer-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="731">
+            <stop stop-color="#a1a1aa" stop-opacity=".34"/>
+            <stop offset="1" stop-color="#a1a1aa" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <text y="814" font-family="SF Pro Display, Satoshi, sans-serif" font-weight="600" font-size="1000" letter-spacing="-65" fill="url(#footer-ink)">Whence</text>
+      </svg>
+    </div>
+  </footer>
+  <script src="./showcase.js?v=alerts-4"></script>
+  <script src="./guide.js?v=previews-5"></script>
+</body>
+</html>

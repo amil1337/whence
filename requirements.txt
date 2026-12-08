@@ -1,0 +1,8 @@
+fastapi==0.165.0
+uvicorn==0.55.0
+playwright==1.65.3
+google-genai==3.6.1
+pydantic==2.14.4
+python-dotenv==1.2.4
+httpx2==2.17.0
+libsql==0.1.11
