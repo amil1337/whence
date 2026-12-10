@@ -204,7 +204,7 @@
   </div>
 
   <section class="about container" id="about" aria-labelledby="about-title">
-    <h2 id="about-title">Keep an eye on the companies you care about.</h2>
+    <h2 id="about-title">Everything you need to catch internships early.</h2>
 
     <div class="about-grid">
       <article class="about-card">
@@ -220,8 +220,8 @@
             </div>
           </div>
         </div>
-        <h3>Follow a career page</h3>
-        <p>Save the job listings page for each company you’d like to intern at.</p>
+        <h3>Add any company in seconds</h3>
+        <p>Paste a career page URL, add a list in bulk, or pick companies straight from the shared database.</p>
       </article>
 
       <article class="about-card">
@@ -231,14 +231,14 @@
               <div class="mock-scan-head"><span class="scan-dock-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-scan"/></svg></span><span class="scan-dock-heading"><span class="scan-dock-label">Scan progress</span><strong>Commencis</strong></span><span class="scan-elapsed">8s</span></div>
               <ol class="scan-steps">
                 <li class="scan-step" data-state="done"><span class="scan-step-marker"><svg class="ui-icon"><use href="#icon-check"/></svg></span><div><div class="scan-step-title">Reading the career page</div></div></li>
-                <li class="scan-step" data-state="done"><span class="scan-step-marker"><svg class="ui-icon"><use href="#icon-check"/></svg></span><div><div class="scan-step-title">Checking internship listings</div></div></li>
-                <li class="scan-step" data-state="active"><span class="scan-step-marker"></span><div><div class="scan-step-title">Saving company results</div></div></li>
+                <li class="scan-step" data-state="done"><span class="scan-step-marker"><svg class="ui-icon"><use href="#icon-check"/></svg></span><div><div class="scan-step-title">Matching your target fields</div></div></li>
+                <li class="scan-step" data-state="active"><span class="scan-step-marker"></span><div><div class="scan-step-title">Checking deadlines &amp; locations</div></div></li>
               </ol>
             </div>
           </div>
         </div>
-        <h3>Find internships</h3>
-        <p>Whence scans your saved pages for roles that match what you’re looking for.</p>
+        <h3>Filtered for your field</h3>
+        <p>Whence skips full-time noise, matches your chosen fields, and checks postings for missing deadlines.</p>
       </article>
 
       <article class="about-card">
@@ -253,14 +253,14 @@
             </div>
           </div>
         </div>
-        <h3>Get an alert</h3>
-        <p>See new matches in your email or on Telegram.</p>
+        <h3>Automatic Telegram &amp; Gmail alerts</h3>
+        <p>Pick a 24h, 48h, or 72h schedule so Whence scans in the background and messages you automatically.</p>
       </article>
 
       <article class="about-card about-card--wide">
         <div>
-          <h3>See what’s new</h3>
-          <p>The tracker keeps matches from all your saved companies in one place and marks new finds.</p>
+          <h3>Every new role in one place</h3>
+          <p>Fresh finds are marked New with their location and deadline, so you can open the posting and apply early.</p>
         </div>
         <div class="about-visual about-visual--dash" aria-hidden="true" inert>
           <div class="dash-mock dashboard-page">
@@ -279,12 +279,12 @@
             <div class="role-card" data-tone="2">
               <div class="role-card-top">
                 <span class="role-company">Stripe</span>
-                <div class="role-card-controls"><span class="role-status-select">Not applied</span></div>
+                <div class="role-card-controls"><span class="role-status-select" data-status="applied">Applied</span></div>
               </div>
               <h3><span>Product Design Intern</span></h3>
               <p class="role-card-location">Dublin, Ireland</p>
               <time class="role-card-found">Found Dec 5</time>
-              <div class="role-card-bottom"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="ui-icon role-external" aria-hidden="true"><use href="#icon-external"/></svg><span>Deadline not found</span></div>
+              <div class="role-card-bottom"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="ui-icon role-external" aria-hidden="true"><use href="#icon-external"/></svg><span>Due Dec 28</span></div>
             </div>
             </div>
           </div>
@@ -293,27 +293,23 @@
 
       <article class="about-card about-card--wide">
         <div>
-          <h3>Open the original posting</h3>
-          <p>Go straight to the company’s job page to read the details and apply.</p>
+          <h3>Track every application stage</h3>
+          <p>Update roles from Applied to Interview, Offer, or Rejected and keep your whole hunt organized without spreadsheets.</p>
         </div>
         <div class="about-visual about-visual--dash" aria-hidden="true" inert>
           <div class="dash-mock dashboard-page">
-            <div class="posting-preview">
-              <div class="posting-address">commencis.com/careers <svg class="ui-icon"><use href="#icon-external"/></svg></div>
-              <div class="posting-content">
-                <img src="./assets/commencis-logo.jpg" width="38" height="38" alt="">
-                <strong>Cloud Sales Intern</strong>
-                <span>Istanbul, Türkiye</span>
-                <span class="button button--primary dashboard-small-button">Apply now <svg class="ui-icon"><use href="#icon-external"/></svg></span>
+            <div class="dashboard-panel">
+              <div class="mock-roles-head"><strong class="mock-title">Applications</strong></div>
+              <div class="pipeline-stages pipeline-stages--grid">
+                <div class="pipeline-stage" data-stage="applied"><span class="pipeline-stage-label"><i class="pipeline-dot"></i>Applied</span><strong>6</strong></div>
+                <div class="pipeline-stage" data-stage="interview"><span class="pipeline-stage-label"><i class="pipeline-dot"></i>Interview</span><strong>2</strong></div>
+                <div class="pipeline-stage" data-stage="offer"><span class="pipeline-stage-label"><i class="pipeline-dot"></i>Offer</span><strong>1</strong></div>
+                <div class="pipeline-stage" data-stage="rejected"><span class="pipeline-stage-label"><i class="pipeline-dot"></i>Rejected</span><strong>3</strong></div>
               </div>
             </div>
           </div>
         </div>
       </article>
-    </div>
-
-    <div class="about-details">
-      <p>Keeping up with internship openings means revisiting the same company career pages again and again. Whence lets you save the companies you’re interested in and brings their internship listings together in one tracker. New roles are marked so you can spot what has changed, check the details, and follow the link to the company’s original posting to apply. Previous listings stay alongside new finds, making it easier to keep track of opportunities and where they came from.</p>
     </div>
   </section>
   <section class="guide container" id="guide" aria-labelledby="guide-title">
