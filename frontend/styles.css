@@ -1811,8 +1811,23 @@ button.button--quiet {
   font-size: .72rem;
   font-weight: 600;
 }
-.guide-mock-modes { --segment-width: 5.5rem; }
-.dashboard-page .guide-mock-modes > button { font-size: .72rem; min-block-size: 1.75rem; }
+.mock-form .dashboard-editor-heading {
+  flex-direction: column;
+  align-items: stretch;
+  gap: .55rem;
+}
+.dashboard-page .guide-mock-modes {
+  --segment-width: calc((100% - 2 * var(--segment-inset)) / 3);
+  display: grid;
+  inline-size: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dashboard-page .guide-mock-modes > button {
+  min-inline-size: 0;
+  min-block-size: 1.85rem;
+  padding-inline: .25rem;
+  font-size: .74rem;
+}
 .guide-alert-chip {
   display: inline-flex;
   align-items: center;
@@ -1873,8 +1888,7 @@ button.button--quiet {
   overflow-wrap: anywhere;
 }
 @container (max-width: 22rem) {
-  .mock-form .dashboard-editor-heading { flex-direction: column; align-items: flex-start; }
-  .guide-mock-modes { --segment-width: 4.8rem; }
+  .dashboard-page .guide-mock-modes > button { font-size: .68rem; }
 }
 @media (max-width: 48rem) {
   .guide-mobile-preview { margin-inline-start: -3.4rem; width: calc(100% + 3.4rem); }
