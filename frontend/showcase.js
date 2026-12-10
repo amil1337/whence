@@ -25,25 +25,49 @@ function updateClock(progress) {
   bottomDot.setAttribute("cy", crossbar);
 }
 
+let stableViewportHeight = window.innerHeight;
+let lastViewportWidth = window.innerWidth;
+
+function syncViewportHeight() {
+  if (window.innerWidth !== lastViewportWidth) {
+    lastViewportWidth = window.innerWidth;
+    stableViewportHeight = window.innerHeight;
+  } else if (window.innerHeight > stableViewportHeight) {
+    stableViewportHeight = window.innerHeight;
+  }
+}
+
 function updateShowcase() {
   frame = 0;
-  const landingBottom = landing.offsetTop + landing.offsetHeight + parseFloat(getComputedStyle(landing).marginBlockEnd);
-  const scrollRange = landingBottom - window.innerHeight;
-  const end = scrollRange > 0 ? Math.min(scrollRange, showcase.offsetTop) : showcase.offsetTop;
-  const start = end * 0.42;
-  const range = end - start;
-  const progress = range <= 0
-    ? 0
-    : Math.min(1, Math.max(0, (window.scrollY - start) / range));
-  document.querySelector("header").classList.toggle("has-scrolled", window.scrollY > 12);
-  const bounds = showcase.getBoundingClientRect();
-  const roleProgress = Math.min(1, Math.max(0, (window.innerHeight - bounds.top) / Math.max(1, window.innerHeight + bounds.height * 0.4)));
-  phoneRoles.scrollLeft = motionPreference.matches ? 0 : (phoneRoles.scrollWidth - phoneRoles.clientWidth) * roleProgress;
+  const scrollY = window.scrollY;
+  document.querySelector("header").classList.toggle("has-scrolled", scrollY > 12);
+
+  if (motionPreference.matches) {
+    phoneRoles.scrollLeft = 0;
+    updateClock(1);
+    showcase.querySelector(".alert-card").classList.add("is-visible");
+    secondNotification.classList.add("is-visible");
+    thirdNotification.classList.add("is-visible");
+    fourthNotification.classList.add("is-visible");
+    showcase.style.setProperty("--progress", "1");
+    return;
+  }
+
+  const showcaseTop = showcase.getBoundingClientRect().top + scrollY;
+  const start = Math.max(0, showcaseTop - stableViewportHeight * 0.78);
+  const end = Math.max(start + 160, showcaseTop - stableViewportHeight * 0.14);
+  const progress = Math.min(1, Math.max(0, (scrollY - start) / (end - start)));
+
+  const boundsTop = showcaseTop - scrollY;
+  const roleSpan = Math.max(1, stableViewportHeight + showcase.offsetHeight * 0.4);
+  const roleProgress = Math.min(1, Math.max(0, (stableViewportHeight - boundsTop) / roleSpan));
+  phoneRoles.scrollLeft = (phoneRoles.scrollWidth - phoneRoles.clientWidth) * roleProgress;
+
   updateClock(progress);
-  showcase.querySelector(".alert-card").classList.toggle("is-visible", progress > 0.025);
-  secondNotification.classList.toggle("is-visible", progress > 0.36);
+  showcase.querySelector(".alert-card").classList.toggle("is-visible", progress > 0.05);
+  secondNotification.classList.toggle("is-visible", progress > 0.34);
   thirdNotification.classList.toggle("is-visible", progress > 0.54);
-  fourthNotification.classList.toggle("is-visible", progress > 0.72);
+  fourthNotification.classList.toggle("is-visible", progress > 0.74);
   showcase.style.setProperty("--progress", progress.toFixed(4));
 }
 
@@ -52,8 +76,14 @@ function scheduleUpdate() {
 }
 
 window.addEventListener("scroll", scheduleUpdate, { passive: true });
-window.addEventListener("resize", scheduleUpdate);
-window.addEventListener("pageshow", scheduleUpdate);
+window.addEventListener("resize", () => {
+  syncViewportHeight();
+  scheduleUpdate();
+});
+window.addEventListener("pageshow", () => {
+  syncViewportHeight();
+  scheduleUpdate();
+});
 motionPreference.addEventListener("change", scheduleUpdate);
 document.fonts.ready.then(scheduleUpdate);
 updateShowcase();
