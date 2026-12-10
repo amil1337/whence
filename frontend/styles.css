@@ -1766,14 +1766,15 @@ button.button--quiet {
 .mock-form .company-editor-modes button { white-space: nowrap; }
 .guide-address img { width: 1.8rem; height: 1.8rem; object-fit: contain; flex: none; }
 .guide-window { container-type: inline-size; }
-.guide-url-compare { display: grid; gap: .65rem; }
+.guide-url-panel { display: grid; gap: .75rem; }
+.guide-url-compare { display: grid; gap: .55rem; }
 .guide-url-card {
   display: grid;
   gap: .45rem;
-  padding: .8rem .9rem;
+  padding: .75rem .85rem;
   border: 1px solid var(--dashboard-line);
-  border-radius: .9rem;
-  background: #fff;
+  border-radius: .85rem;
+  background: var(--workspace-surface);
 }
 .guide-url-card--bad { background: #fafafa; opacity: .82; }
 .guide-url-card--good { border-color: #b6e5d0; background: #f5fcf8; }
