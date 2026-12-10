@@ -1,10 +1,11 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "https://whence-9231af2beeb0.herokuapp.com/" },
-    { "source": "/index.html", "destination": "https://whence-9231af2beeb0.herokuapp.com/index.html" },
-    { "source": "/auth.html", "destination": "https://whence-9231af2beeb0.herokuapp.com/auth.html" },
-    { "source": "/dashboard", "destination": "https://whence-9231af2beeb0.herokuapp.com/dashboard" },
-    { "source": "/dashboard.html", "destination": "https://whence-9231af2beeb0.herokuapp.com/dashboard.html" },
-    { "source": "/api/:path*", "destination": "https://whence-9231af2beeb0.herokuapp.com/api/:path*" }
+  "routes": [
+    { "src": "^/$", "dest": "https://whence-9231af2beeb0.herokuapp.com/" },
+    { "src": "^/index\\.html$", "dest": "https://whence-9231af2beeb0.herokuapp.com/index.html" },
+    { "src": "^/auth\\.html$", "dest": "https://whence-9231af2beeb0.herokuapp.com/auth.html" },
+    { "src": "^/dashboard$", "dest": "https://whence-9231af2beeb0.herokuapp.com/dashboard" },
+    { "src": "^/dashboard\\.html$", "dest": "https://whence-9231af2beeb0.herokuapp.com/dashboard.html" },
+    { "src": "^/api/(.*)$", "dest": "https://whence-9231af2beeb0.herokuapp.com/api/$1" },
+    { "handle": "filesystem" }
   ]
 }
