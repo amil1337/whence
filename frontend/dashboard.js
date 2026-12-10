@@ -1563,8 +1563,12 @@ let cachedCompanyCatalog = null;
 function renderCatalogSkeleton() {
   companyCatalogOptions.replaceChildren(
     ...Array.from({ length: 4 }, () => {
-      const row = node("span", "", "catalog-skeleton-pill");
+      const row = node("div", "", "catalog-skeleton-row");
       row.setAttribute("aria-hidden", "true");
+      row.append(
+        node("span", "", "catalog-skeleton-line catalog-skeleton-line--title"),
+        node("span", "", "catalog-skeleton-line catalog-skeleton-line--url"),
+      );
       return row;
     }),
   );
@@ -1624,10 +1628,15 @@ function renderCompanyCatalog(currentEditor, sharedCompanies) {
     const button = node("button", "", "button catalog-company");
     button.type = "button";
     button.title = company.url;
-    button.append(
+    const copy = node("span", "", "catalog-company-copy");
+    copy.append(
       node("span", company.name, "catalog-company-name"),
       node("span", formatCatalogUrl(company.url), "catalog-company-url"),
     );
+    const indicator = node("span", "", "catalog-company-indicator");
+    indicator.setAttribute("aria-hidden", "true");
+    indicator.append(icon("check"));
+    button.append(copy, indicator);
     if (tracked) {
       markCatalogCompanyTracked(button);
     } else {
