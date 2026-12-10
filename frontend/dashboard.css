@@ -3493,7 +3493,6 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
   .dashboard-actions { gap: .28rem; }
   .dashboard-actions .button { padding-inline: .6rem; font-size: .8rem; }
   .dashboard-actions .ui-icon { display: none; }
-  #choose-company .ui-icon { display: block; }
   .dashboard-row { gap: .45rem; }
   .company-avatar { inline-size: 1.8rem; block-size: 1.8rem; border-radius: .55rem; font-size: .95rem; }
   .role-heading { row-gap: .4rem; }

@@ -975,8 +975,6 @@ function updateActions() {
     ? `Company limit reached (${activeCompanyLimit} max). Remove a company to add another.` : "";
   byId("add-company").disabled = blocked || companyLimitReached;
   byId("add-company").title = companyLimitTip;
-  byId("choose-company").disabled = blocked || companyLimitReached;
-  byId("choose-company").title = companyLimitTip;
   if (editor?.mode === "catalog") byId("save-company").disabled = blocked || !editor.catalogSelection.size;
   const scanAllTip = scanLimitReached
     ? "Daily scan limit reached. Resets at 00:00 UTC."
@@ -1544,8 +1542,7 @@ function openEditor(mode, company = null) {
   }
   updateEditorMode(mode);
   updateActions();
-  byId("add-company").setAttribute("aria-expanded", String(!company && !catalog));
-  byId("choose-company").setAttribute("aria-expanded", String(catalog));
+  byId("add-company").setAttribute("aria-expanded", String(!company));
   companyEditor.showModal();
   const input = catalog ? companyCatalogOptions : companyForm.elements.name;
   input.focus();
@@ -1650,7 +1647,6 @@ function closeEditor() {
   if (companyEditor.open) companyEditor.close();
   editor = null;
   byId("add-company").setAttribute("aria-expanded", "false");
-  byId("choose-company").setAttribute("aria-expanded", "false");
   return trigger;
 }
 
@@ -2204,7 +2200,6 @@ byId("clear-company-selection").addEventListener("click", () => {
 });
 
 byId("add-company").addEventListener("click", () => openEditor("single"));
-byId("choose-company").addEventListener("click", () => openEditor("catalog"));
 byId("company-mode-single").addEventListener("click", () => chooseCompanyMode("single"));
 byId("company-mode-bulk").addEventListener("click", () => chooseCompanyMode("bulk"));
 byId("company-mode-catalog").addEventListener("click", () => chooseCompanyMode("catalog"));
