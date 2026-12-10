@@ -1554,13 +1554,11 @@ function openEditor(mode, company = null) {
 let cachedCompanyCatalog = null;
 
 function renderCatalogSkeleton() {
-  const widths = [5.4, 7.2, 6.1, 8.0, 5.8, 6.8, 7.5, 5.2];
   companyCatalogOptions.replaceChildren(
-    ...widths.map((width) => {
-      const pill = node("span", "", "catalog-skeleton-pill");
-      pill.style.inlineSize = `${width}rem`;
-      pill.setAttribute("aria-hidden", "true");
-      return pill;
+    ...Array.from({ length: 4 }, () => {
+      const row = node("span", "", "catalog-skeleton-pill");
+      row.setAttribute("aria-hidden", "true");
+      return row;
     }),
   );
 }
@@ -1599,6 +1597,10 @@ function normalizeCareerUrl(rawUrl) {
   }
 }
 
+function formatCatalogUrl(rawUrl) {
+  return String(rawUrl || "").trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+}
+
 function renderCompanyCatalog(currentEditor, sharedCompanies) {
   const companies = new Map();
   for (const company of sharedCompanies) {
@@ -1612,9 +1614,13 @@ function renderCompanyCatalog(currentEditor, sharedCompanies) {
   const entries = [...companies.values()].sort((a, b) => a.company.name.localeCompare(b.company.name));
   const options = document.createDocumentFragment();
   for (const { company, tracked } of entries) {
-    const button = node("button", company.name, "button catalog-company");
+    const button = node("button", "", "button catalog-company");
     button.type = "button";
     button.title = company.url;
+    button.append(
+      node("span", company.name, "catalog-company-name"),
+      node("span", formatCatalogUrl(company.url), "catalog-company-url"),
+    );
     if (tracked) {
       markCatalogCompanyTracked(button);
     } else {
