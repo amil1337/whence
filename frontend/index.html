@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Whence</title>
   <link rel="icon" href="./assets/favicon.png" type="image/png" sizes="512x512">
-  <link rel="stylesheet" href="./styles.css?v=landing-10">
-  <link rel="stylesheet" href="./dashboard.css?v=workspace-115">
+  <link rel="stylesheet" href="./styles.css?v=landing-11">
+  <link rel="stylesheet" href="./dashboard.css?v=workspace-118">
   <script src="./navigation.js?v=session-1" defer></script>
 </head>
 <body>
@@ -317,53 +317,60 @@
     </div>
   </section>
   <section class="guide container" id="guide" aria-labelledby="guide-title">
-    <h2 id="guide-title">Get better results from career pages.</h2>
+    <h2 id="guide-title">How to get the best results.</h2>
     <div class="guide-layout">
       <ol class="guide-steps">
         <li id="guide-step-1" aria-current="step">
-          <h3>Start with the list of openings</h3>
-          <p>If a careers page introduces the team, follow “View open roles.” Save the address of the page where you can see job titles, even if it opens on a separate hiring board.</p>
+          <h3>Copy the page where you see the jobs</h3>
+          <p>Skip the company homepage. Click “Open roles” first, then copy the URL of the page where job titles are actually listed.</p>
         </li>
         <li>
-          <h3>Narrow the list to internships</h3>
-          <p>Look under “Employment type” for an internship filter. Add a location if you have a city in mind. If the site has no filters, the full list works too.</p>
+          <h3>Add it — or pick from our database</h3>
+          <p>Paste the link in Add company, or switch to From database to add companies in one click. You can set your target fields anytime in Settings.</p>
         </li>
         <li>
-          <h3>Check what the link remembers</h3>
-          <p>Open the filtered link in a private tab. If the same roles appear, save that link in Whence. If the filters reset, save the public openings page.</p>
+          <h3>Run a scan in one click</h3>
+          <p>Press Scan to pull open internships right away. If the site already lets you filter by internship or city, pasting that filtered URL works too.</p>
         </li>
         <li>
-          <h3>Read the first scan</h3>
-          <p>Your first scan shows internships already on the page. Later scans flag new finds. If you expected a role and the list is empty, the scan summary can tell you whether Whence could read the full page.</p>
+          <h3>Turn on alerts &amp; track progress</h3>
+          <p>Enable Auto alerts for Telegram or Gmail so Whence checks pages in the background, and update each role’s status as you apply.</p>
         </li>
       </ol>
       <div class="guide-stage" aria-hidden="true" inert>
         <div class="guide-window">
-          <div class="guide-address"><img src="./assets/whence-mark.png" width="20" height="20" alt="">Whence <span>/</span> <strong>Add company</strong></div>
+          <div class="guide-address"><img src="./assets/whence-mark.png" width="20" height="20" alt="">Whence <span>/</span> <strong>Picking the right link</strong></div>
           <div class="guide-example">
             <div class="dash-mock dashboard-page">
-              <div class="mock-form">
-                <div class="dashboard-editor-heading"><strong class="mock-title">Add company</strong><div class="segmented-control company-editor-modes"><button type="button" aria-pressed="true" tabindex="-1">Single add</button><button type="button" aria-pressed="false" tabindex="-1">Bulk add</button></div></div>
-                <label class="auth-field"><span>Company name</span><input type="text" value="Commencis" readonly tabindex="-1"></label>
-                <div class="auth-field"><span>Career page URL</span><span class="mock-url">https://commencis.com/<wbr>careers</span></div>
-
-                <div class="dashboard-inline-actions"><span class="button button--quiet">Cancel</span><span class="button button--primary">Add</span></div>
+              <div class="guide-url-compare">
+                <div class="guide-url-card guide-url-card--bad">
+                  <div class="guide-url-head">
+                    <span class="guide-url-badge">Avoid</span>
+                    <small>Homepage or about page</small>
+                  </div>
+                  <div class="guide-url-pill">https://commencis.com/</div>
+                </div>
+                <div class="guide-url-card guide-url-card--good">
+                  <div class="guide-url-head">
+                    <span class="guide-url-badge">Use this</span>
+                    <small>Job titles visible on screen</small>
+                  </div>
+                  <div class="guide-url-pill">https://commencis.com/careers/open-roles</div>
+                  <div class="guide-url-jobs">
+                    <span>Cloud Sales Intern · Istanbul</span>
+                    <span>Data Intern · Istanbul</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
           <div class="guide-example" hidden>
             <div class="dash-mock dashboard-page">
-              <div class="dashboard-panel career-filter-preview">
-                <div class="career-board-heading">
-                  <img src="./assets/commencis-logo.jpg" width="36" height="36" alt="">
-                  <div><small>Commencis Careers</small><strong class="mock-title">Open positions</strong></div>
-                </div>
-                <div class="career-filter-fields">
-                  <div><small>Employment type</small><span>Internship <i></i></span></div>
-                  <div><small>Location</small><span>Istanbul <i></i></span></div>
-                </div>
-                <div class="career-result"><strong>Cloud Sales Intern</strong><small>Istanbul · Internship</small></div>
-                <div class="career-result"><strong>Data Intern</strong><small>Istanbul · Internship</small></div>
+              <div class="mock-form">
+                <div class="dashboard-editor-heading"><strong class="mock-title">Add company</strong><div class="segmented-control company-editor-modes guide-mock-modes"><button type="button" aria-pressed="true" tabindex="-1">Single add</button><button type="button" aria-pressed="false" tabindex="-1">Bulk add</button><button type="button" aria-pressed="false" tabindex="-1">From database</button></div></div>
+                <label class="auth-field"><span>Company name</span><input type="text" value="Commencis" readonly tabindex="-1"></label>
+                <div class="auth-field"><span>Career page URL</span><span class="mock-url">https://commencis.com/<wbr>careers/open-roles</span></div>
+                <div class="dashboard-inline-actions"><span class="button button--quiet">Cancel</span><span class="button button--primary">Add</span></div>
               </div>
             </div>
           </div>
@@ -373,7 +380,7 @@
                 <div class="mock-roles-head"><strong class="mock-title">Companies</strong><span class="button button--secondary dashboard-small-button">+ Add</span></div>
                 <div class="dashboard-row dashboard-company-row">
                   <span class="company-avatar"><svg class="ui-icon"><use href="#icon-building"/></svg><img class="company-avatar-logo" data-loaded src="./assets/commencis-logo.jpg" alt=""></span>
-                  <div><h3>Commencis</h3><p class="dashboard-row-meta">commencis.com · Never scanned</p><p class="dashboard-row-meta">intern, istanbul</p></div>
+                  <div><h3>Commencis</h3><p class="dashboard-row-meta">commencis.com · 2 roles found</p><p class="dashboard-row-meta">Ready for automatic alerts</p></div>
                   <div class="dashboard-company-actions"><span class="button button--quiet dashboard-small-button company-scan-action"><svg class="ui-icon"><use href="#icon-scan"/></svg>Scan</span></div>
                 </div>
               </div>
@@ -381,13 +388,13 @@
           </div>
           <div class="guide-example" hidden>
             <div class="dash-mock dashboard-page">
-              <div class="mock-roles-head"><strong class="mock-title">Found roles</strong><span class="button button--quiet dashboard-small-button view-all-button">View all</span></div>
+              <div class="mock-roles-head"><strong class="mock-title">Found roles</strong><span class="guide-alert-chip">Auto alerts · Telegram on</span></div>
               <div class="activity-filter-group mock-filters"><span class="activity-filter-pill">All roles</span><span class="activity-filter-pill">Unread</span><span class="activity-filter-pill">Applied</span></div>
               <div class="mock-roles">
                 <div class="role-card" data-tone="3">
               <div class="role-card-top">
                 <span class="role-company">Commencis</span>
-                <div class="role-card-controls"><span class="role-unread">New</span><span class="role-status-select">Not applied</span></div>
+                <div class="role-card-controls"><span class="role-unread">New</span><span class="role-status-select" data-status="applied">Applied</span></div>
               </div>
               <h3><span>Cloud Sales Intern</span></h3>
               <p class="role-card-location">Istanbul, Türkiye</p>
@@ -397,12 +404,12 @@
                 <div class="role-card" data-tone="1">
               <div class="role-card-top">
                 <span class="role-company">Commencis</span>
-                <div class="role-card-controls"><span class="role-status-select">Not applied</span></div>
+                <div class="role-card-controls"><span class="role-status-select" data-status="interview">Interview</span></div>
               </div>
               <h3><span>Data Intern</span></h3>
               <p class="role-card-location">Istanbul, Türkiye</p>
               <time class="role-card-found">Found Dec 7</time>
-              <div class="role-card-bottom"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="ui-icon role-external" aria-hidden="true"><use href="#icon-external"/></svg><span>Deadline not found</span></div>
+              <div class="role-card-bottom"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="ui-icon role-external" aria-hidden="true"><use href="#icon-external"/></svg><span>Due Dec 28</span></div>
             </div>
               </div>
             </div>
@@ -410,7 +417,7 @@
         </div>
       </div>
     </div>
-    <p class="guide-note">Whence can’t guarantee that every listing from every company will be found. Career pages vary, and some listings may not be accessible to the tracker.</p>
+    <p class="guide-note">Career pages vary by company — some sites block automated checks or hide listings behind logins.</p>
   </section>
 
   <section class="container-wide pricing" id="pricing" aria-labelledby="pricing-title">
@@ -538,6 +545,6 @@
     </div>
   </footer>
   <script src="./showcase.js?v=alerts-5"></script>
-  <script src="./guide.js?v=previews-5"></script>
+  <script src="./guide.js?v=previews-6"></script>
 </body>
 </html>

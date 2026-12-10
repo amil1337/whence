@@ -1,7 +1,7 @@
 const guideSteps = Array.from(document.querySelectorAll(".guide-steps li"));
 const guideExamples = document.querySelectorAll(".guide-example");
 const guideAddress = document.querySelector(".guide-stage .guide-address");
-const addresses = ["Add company", "Career page filters", "Companies", "Found roles"];
+const addresses = ["Picking the right link", "Add company", "Companies", "Found roles & alerts"];
 
 guideSteps.forEach((step, index) => {
   const preview = document.createElement("div");
