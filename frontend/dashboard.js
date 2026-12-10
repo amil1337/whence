@@ -2857,7 +2857,7 @@ function updateNavigation() {
   }
   if (nearEnd) {
     const anchor = visible.find(([link, section]) =>
-      link.hash === location.hash && section.getBoundingClientRect().bottom > threshold);
+      link.hash !== "#overview" && link.hash === location.hash && section.getBoundingClientRect().bottom > threshold);
     if (anchor) active = anchor[0];
     else if (remaining <= 2) active = visible.at(-1)?.[0];
   }
