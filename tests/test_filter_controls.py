@@ -240,3 +240,25 @@ class ScanFallbackTests(unittest.TestCase):
         self.assertEqual([role.url for role in roles], ["https://example.com/jobs/102"])
         fetch_posting.assert_called_once()
         self.assertEqual((roles[0].deadline_info, roles[0].location), ("2027-02-10", "Baku"))
+
+    def test_small_single_page_list_skips_ai_filter_discovery(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "careers.html"
+            path.write_text("""
+                <main>
+                    <button>Filter</button>
+                    <h3><a href="https://example.com/jobs/101">Senior Backend Engineer</a></h3>
+                    <h3><a href="https://example.com/jobs/102">Software Engineering Intern</a></h3>
+                </main>
+            """, encoding="utf-8")
+            posting_url = "https://example.com/jobs/102"
+            posting_html = """<main><h1>Software Engineering Intern</h1>
+                <p>Location: Baku</p><p>Apply by 15 March 2027.</p></main>"""
+            with (
+                patch("scraper.discover_internship_filter") as discover,
+                patch("posting_details.fetch", return_value=(posting_url, "text/html", posting_html)),
+            ):
+                roles, summary, _ = scan_career_page(path.as_uri(), "test-key", previous={})
+        discover.assert_not_called()
+        self.assertEqual(summary["filter_strategy"], "unfiltered")
+        self.assertEqual([role.url for role in roles], ["https://example.com/jobs/102"])

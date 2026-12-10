@@ -735,6 +735,49 @@ class BrowserSession:
         self.close()
 
 
+SMALL_PAGE_ROLE_LIMIT = 40
+
+
+async def is_small_single_page_list(page, initial, filter_cache=None):
+    cached = (filter_cache or {}).get("in")
+    if isinstance(cached, dict) and cached.get("outcome") == "applied":
+        return False
+
+    listing_urls = {link["url"] for link in initial.get("links", []) if link.get("listing")}
+    cards_count = len(initial.get("cards", []))
+    visible_count = max(len(listing_urls), cards_count)
+    if visible_count == 0 or visible_count > SMALL_PAGE_ROLE_LIMIT:
+        return False
+
+    for line in initial.get("text", "").splitlines():
+        match = re.fullmatch(RESULT_COUNT, line.strip(), re.IGNORECASE)
+        if match and int(re.sub(r"[.,]", "", match[1])) > visible_count:
+            return False
+
+    try:
+        more = page.get_by_role("button", name=LOAD_MORE)
+        for index in range(await more.count()):
+            control = more.nth(index)
+            if await control.is_visible() and await control.is_enabled():
+                return False
+
+        next_controls = page.get_by_role("link", name=NEXT_PAGE).or_(
+            page.get_by_role("button", name=NEXT_PAGE)
+        ).or_(page.locator('a[rel~="next"]'))
+        for control in await next_controls.all():
+            if await control.is_visible() and await control.is_enabled():
+                return False
+
+        if await numbered_next_control(page) is not None:
+            return False
+        if await next_control_by_page_indicator(page) is not None:
+            return False
+    except PlaywrightError:
+        return False
+
+    return True
+
+
 async def _fetch_page_in_browser(browser, url, report, cancelled, apply_intern_filter, filter_api_key, filter_cache):
     chrome_major = browser.version.split(".", 1)[0]
     context = await browser.new_context(
@@ -769,10 +812,13 @@ async def _fetch_page_in_browser(browser, url, report, cancelled, apply_intern_f
                 actions.append(("select", None))
                 applied = None
             if not applied and not actions:
-                applied = await discover_internship_filter(
-                    page, filter_api_key, MODEL, FILTER_RESULTS_STATE, report, actions,
-                    filter_cache=filter_cache,
-                )
+                if await is_small_single_page_list(page, initial, filter_cache=filter_cache):
+                    report("Small single-page list detected. Reading all roles directly.")
+                else:
+                    applied = await discover_internship_filter(
+                        page, filter_api_key, MODEL, FILTER_RESULTS_STATE, report, actions,
+                        filter_cache=filter_cache,
+                    )
             partial = None
             if applied:
                 report("Internship filter verified.")
