@@ -1586,9 +1586,11 @@ button.button--quiet {
   font-size: .78rem;
 }
 
+.auth-verify-target span,
 .auth-verify-target strong {
+  color: var(--color-ink);
   font-size: .92rem;
-  font-weight: 600;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
 

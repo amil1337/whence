@@ -177,6 +177,12 @@ class DeliveryTests(unittest.TestCase):
                                      "New roles", "One role")
             server.login.assert_called_once_with("sender@example.test", "test-pass")
             message = server.send_message.call_args.args[0]
+            self.assertEqual(message["From"], "Whence <sender@example.test>")
             self.assertEqual(message["To"], "recipient@example.test")
-            self.assertEqual(message.get_content().strip(), "One role")
+            self.assertTrue(message["Date"])
+            self.assertTrue(message["Message-ID"])
+            plain = message.get_body(preferencelist=("plain",))
+            html_part = message.get_body(preferencelist=("html",))
+            self.assertEqual(plain.get_content().strip(), "One role")
+            self.assertIn("One role", html_part.get_content())
 

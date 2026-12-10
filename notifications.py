@@ -1,4 +1,5 @@
 import asyncio
+import html
 import json
 import logging
 import os
@@ -8,6 +9,7 @@ import smtplib
 import ssl
 import time
 from email.message import EmailMessage
+from email.utils import formataddr, formatdate, make_msgid
 from typing import Literal
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -541,13 +543,57 @@ def _ssl_context():
     return ssl.create_default_context()
 
 
+_URL_RE = re.compile(r"https?://[^\s<>]+")
+
+
+def _linkify_html(line):
+    parts = []
+    pos = 0
+    for match in _URL_RE.finditer(line):
+        if match.start() > pos:
+            parts.append(html.escape(line[pos:match.start()]))
+        url = match.group(0)
+        safe_url = html.escape(url, quote=True)
+        parts.append(f'<a href="{safe_url}" style="color:#0a0a0a;text-decoration:underline;">{html.escape(url)}</a>')
+        pos = match.end()
+    if pos < len(line):
+        parts.append(html.escape(line[pos:]))
+    return "".join(parts)
+
+
+def _render_email_html(subject, body):
+    paragraphs = []
+    for block in body.strip().split("\n\n"):
+        lines = [_linkify_html(line) for line in block.splitlines() if line.strip()]
+        if lines:
+            paragraphs.append(
+                f'<p style="margin:0 0 14px;color:#1f2328;font-size:15px;line-height:1.55;">{"<br>".join(lines)}</p>'
+            )
+    content = "".join(paragraphs)
+    safe_subject = html.escape(subject)
+    return (
+        "<!doctype html><html><body style=\"margin:0;padding:24px;background:#f7f7f8;"
+        "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;\">"
+        "<div style=\"max-width:560px;margin:0 auto;padding:24px 28px;background:#ffffff;"
+        "border:1px solid #e4e4e8;border-radius:14px;\">"
+        f"<p style=\"margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:-0.02em;color:#575757;\">Whence</p>"
+        f"<h1 style=\"margin:0 0 16px;font-size:18px;line-height:1.3;color:#0a0a0a;\">{safe_subject}</h1>"
+        f"{content}"
+        "</div></body></html>"
+    )
+
+
 def send_gmail(config, subject, body):
     address, password, recipient = config
+    domain = address.split("@", 1)[1] if "@" in address else None
     message = EmailMessage()
-    message["From"] = address
+    message["From"] = formataddr(("Whence", address))
     message["To"] = recipient
     message["Subject"] = subject
+    message["Date"] = formatdate(localtime=True)
+    message["Message-ID"] = make_msgid(domain=domain)
     message.set_content(body)
+    message.add_alternative(_render_email_html(subject, body), subtype="html")
     context = _ssl_context()
     try:
         with smtplib.SMTP("smtp.gmail.com", 587, timeout=20) as smtp:
