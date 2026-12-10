@@ -340,109 +340,51 @@ button.button--quiet {
 }
 
 @media (max-width: 52rem) {
-  .navbar {
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "brand actions" "links links";
-    gap: 0.375rem 0.5rem;
-    padding-block: 0.75rem 0.375rem;
-  }
-
+  .navbar,
   .navbar[data-menu-ready] {
     position: relative;
-    grid-template-areas: "brand toggle";
-    min-block-size: 3.75rem;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand actions";
     align-items: center;
+    gap: .5rem;
+    min-block-size: 3.75rem;
     padding-block: .5rem;
   }
 
+  .navbar .nav-toggle,
   .navbar[data-menu-ready] .nav-toggle {
-    grid-area: toggle;
-    display: inline-grid;
-    place-items: center;
-    inline-size: 2.5rem;
-    block-size: 2.5rem;
-    min-block-size: 2.5rem;
-    padding: 0;
-    border-radius: 999px;
-    background: #fff;
-    color: var(--color-ink);
-    cursor: pointer;
-  }
-
-  .nav-toggle:hover {
-    background: var(--color-link-hover);
-  }
-
-  .nav-toggle:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-  }
-
-  .nav-toggle-icon,
-  .nav-toggle-icon::before,
-  .nav-toggle-icon::after {
-    inline-size: 1.125rem;
-    block-size: 2px;
-    border-radius: 2px;
-    background: currentColor;
-  }
-
-  .nav-toggle-icon {
-    position: relative;
-  }
-
-  .nav-toggle-icon::before,
-  .nav-toggle-icon::after {
-    position: absolute;
-    inset: 0;
-    content: "";
-  }
-
-  .nav-toggle-icon::before { transform: translateY(-5px); }
-  .nav-toggle-icon::after { transform: translateY(5px); }
-  .nav-toggle[aria-expanded="true"] .nav-toggle-icon { background: transparent; }
-  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::before { transform: rotate(45deg); }
-  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after { transform: rotate(-45deg); }
-
-  .navbar[data-menu-ready] .nav-menu {
-    position: absolute;
-    inset: calc(100% + .375rem) 0 auto auto;
-    display: grid;
-    gap: .5rem;
-    inline-size: min(100%, 21rem);
-    max-block-size: calc(100dvh - 4.75rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: .65rem;
-    border: 1px solid #e4e4e8;
-    border-radius: 1.1rem;
-    background: var(--color-surface);
-    box-shadow: 0 .75rem 2.5rem rgb(0 0 0 / 10%);
-  }
-
-  .navbar[data-menu-ready] .nav-toggle[aria-expanded="false"] + .nav-menu {
     display: none;
   }
 
+  .navbar[data-menu-ready] .nav-menu,
+  .navbar[data-menu-ready] .nav-toggle[aria-expanded="false"] + .nav-menu {
+    display: contents;
+  }
+
+  .navbar .nav-links,
   .navbar[data-menu-ready] .nav-links {
-    grid-area: auto;
-    display: grid;
-    justify-content: stretch;
+    display: none;
   }
 
-  .navbar[data-menu-ready] .nav-links a {
-    min-block-size: 2.75rem;
-    border-radius: .75rem;
-  }
-
+  .navbar .nav-actions,
   .navbar[data-menu-ready] .nav-actions {
-    grid-area: auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    justify-self: stretch;
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    justify-self: end;
     gap: .5rem;
-    padding-block-start: .75rem;
-    border-top: 1px solid #e4e7f0;
+    padding-block-start: 0;
+    border-top: 0;
+  }
+
+  .navbar .nav-actions .button--quiet {
+    display: none;
+  }
+
+  .navbar .nav-actions .button--primary {
+    min-block-size: 2.35rem;
+    padding-inline: 1rem;
+    font-size: .85rem;
   }
 
   .brand {
@@ -452,15 +394,6 @@ button.button--quiet {
 
   .brand img {
     inline-size: 30px;
-  }
-
-  .nav-links a,
-  .button--quiet {
-    padding-inline: 0.75rem;
-  }
-
-  .nav-actions {
-    gap: 0.25rem;
   }
 
   .button {

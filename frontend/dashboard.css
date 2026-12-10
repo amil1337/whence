@@ -233,6 +233,7 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 }
 
 .workspace-menu-toggle { display: none; }
+.workspace-mobile-brand { display: none; }
 .workspace-collapse-row { display: none; }
 
 .alert-toggle {
@@ -3402,24 +3403,23 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 @media (max-width: 46rem) {
   .dashboard-page { overflow-x: clip; }
   .dashboard-shell { grid-template-columns: minmax(0, 1fr); }
+  .workspace-sidebar { display: none; }
 
-  .workspace-sidebar {
+  .workspace-toolbar {
     position: sticky;
     inset-block-start: 0;
     z-index: 20;
-    flex-direction: row;
-    align-items: center;
     justify-content: space-between;
     gap: .5rem;
     min-block-size: 3.75rem;
-    block-size: auto;
     padding: .5rem var(--dashboard-gutter);
-    border-inline-end: 0;
     border-block-end: 1px solid var(--dashboard-line);
     background: var(--workspace-surface);
   }
 
-  .workspace-brand {
+  .workspace-mobile-brand {
+    display: inline-flex;
+    align-items: center;
     align-self: center;
     gap: .375rem;
     margin-inline-start: 0;
@@ -3428,33 +3428,12 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
     font-size: 1.35rem;
   }
 
-  .workspace-menu-toggle {
-    display: inline-grid;
-    inline-size: 2.5rem;
-    block-size: 2.5rem;
-  }
-
-  .workspace-nav {
-    position: absolute;
-    inset: calc(100% + .375rem) var(--dashboard-gutter) auto auto;
-    inline-size: min(calc(100% - 2 * var(--dashboard-gutter)), 20rem);
-    max-block-size: calc(100dvh - 4.75rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: .6rem;
-    border: 1px solid var(--dashboard-line);
-    border-radius: 1.1rem;
-    background: #fff;
-    box-shadow: 0 .75rem 2.5rem rgb(0 0 0 / 10%);
-  }
-
-  .workspace-menu-toggle[aria-expanded="false"] + .workspace-nav { display: none; }
-  .workspace-toolbar { position: static; min-block-size: 3.5rem; padding-block: .5rem; }
+  .dashboard-date { display: none; }
+  .workspace-tools { margin-inline-start: auto; align-items: center; }
 }
 
 @media (max-width: 36rem) {
-  .workspace-tools { flex: 1; justify-content: flex-end; }
-  .dashboard-date { display: none; }
+  .workspace-tools { justify-content: flex-end; }
   .activity-filter-group {
     max-inline-size: 100%;
     flex-wrap: nowrap;
