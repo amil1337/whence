@@ -1,15 +1,20 @@
-# Pending Handoff — Found roles kartlarının yeni dizaynı
+# Found roles kartlarının yeni dizaynı — 10 dekabr 2026
 
-**Status:** Gözləmədə (Növbəti agent üçün tapşırıq).
+**Status:** Tamamlandı (10 dekabr 2026).
 
 ## Tapşırıq
-- Dashboard-dakı **Found roles** bölməsində görünən rol kartlarına (`.role-card`, `frontend/dashboard.css`, `frontend/dashboard.js`) **yeni, fərqli və gözü yormayan** bir dizayn tətbiq et.
-- Dizayn şablon "AI slop" (həddindən artıq parlaq neon/gradient, lazımsız glow, həddən artıq bəzək) kimi görünməsin — sakit, təmiz, tipografiyası güclü, oxunaqlı və Whence-in ümumi minimal estetikasına uyğun olsun.
-- Bütün mövcud məlumatlar və funksionallıq qorunsun: şirkət adı, `New` nişanı, status seçimi (`Not applied`, mavi `Applied`, `Interview`, `Offer`, `Rejected`), elan başlığı linki, məkan, tapılma tarixi, son müraciət tarixi (`Due ...` / `Expired ...` / `Deadline not found`) və xarici keçid ikonu.
-- Hover blur effekti **geri qaytarılmasın** (əvvəl qəsdən silinib).
-- Yüklənmə skeleton kartlarının ölçüləri (`.loading-role`) real kartlarla uyğun qalsın, desktop və mobil karusel görünüşü pozulmasın.
-- Dəyişikliyi təmiz və asanlıqla geri qaytarıla bilən (revert edilə bilən) şəkildə et — istifadəçi bəyənməsə əvvəlki versiyaya qayıdacaq.
-- `frontend/dashboard.css` / `frontend/dashboard.js` dəyişdikdə `frontend/dashboard.html` (və lazımsa `frontend/index.html`) içindəki `?v=` versiyalarını yenilə, `node --check` yoxla və `main`-ə push et.
+- [x] Dashboard-dakı **Found roles** bölməsində görünən rol kartlarına (`.role-card`, `frontend/dashboard.css`, `frontend/dashboard.js`) **yeni, fərqli və gözü yormayan** bir dizayn tətbiq et.
+- [x] Dizayn şablon "AI slop" (həddindən artıq parlaq neon/gradient, lazımsız glow, həddən artıq bəzək) kimi görünməsin — sakit, təmiz, tipografiyası güclü, oxunaqlı və Whence-in ümumi minimal estetikasına uyğun olsun.
+- [x] Bütün mövcud məlumatlar və funksionallıq qorunsun: şirkət adı, `New` nişanı, status seçimi (`Not applied`, mavi `Applied`, `Interview`, `Offer`, `Rejected`), elan başlığı linki, məkan, tapılma tarixi, son müraciət tarixi (`Due ...` / `Expired ...` / `Deadline not found`) və xarici keçid ikonu.
+- [x] Hover blur effekti **geri qaytarılmasın** (əvvəl qəsdən silinib).
+- [x] Yüklənmə skeleton kartlarının ölçüləri (`.loading-role`) real kartlarla uyğun qalsın, desktop və mobil karusel görünüşü pozulmasın.
+- [x] Dəyişikliyi təmiz və asanlıqla geri qaytarıla bilən (revert edilə bilən) şəkildə et — istifadəçi bəyənməsə əvvəlki versiyaya qayıdacaq.
+- [x] `frontend/dashboard.css` / `frontend/dashboard.js` dəyişdikdə `frontend/dashboard.html` (və lazımsa `frontend/index.html`) içindəki `?v=` versiyalarını yenilə, `node --check` yoxla və `main`-ə push et.
+
+## Yoxlama nəticələri
+- Ağ, sakit və oxunaqlı kart dizaynı tətbiq edildi: 2.5px-lik yumşaq üst tonal xətt, rəngli nöqtəli şirkət nişanı (`.role-company`), sərhədli status seçimi (mavi `Applied` daxil), ayrılmış alt footer sətri (təqvim + son tarix + xarici keçid ikonu) və hover blur olmadan yüngül qalxma/kölgə effekti.
+- `.loading-role` skeleton kartları yeni kart ölçülərinə və görünüşünə uyğunlaşdırıldı.
+- `frontend/dashboard.html` (`workspace-121` / `workspace-131`) və `frontend/index.html` (`workspace-121`) versiyaları yeniləndi.
 
 ---
 

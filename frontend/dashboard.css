@@ -990,9 +990,9 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 .dashboard-roles { --role-height: 11.45rem; }
 
 .role-viewport {
-  block-size: var(--role-height);
-  margin-block-start: .9rem;
-  padding-inline: .25rem;
+  block-size: calc(var(--role-height) + .5rem);
+  margin-block: .65rem -.25rem;
+  padding: .25rem;
   margin-inline: -.25rem;
   overflow: auto;
   overscroll-behavior-inline: contain;
@@ -1022,70 +1022,72 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 }
 
 .role-card {
-  --card-color: #ffe0aa;
-  --card-ink: #713a21;
-  --card-gradient:
-    radial-gradient(ellipse at 12% 2%, #fff8d8 12%, transparent 58%),
-    radial-gradient(ellipse at 98% 102%, #dc91a1 3%, transparent 50%),
-    linear-gradient(135deg, #fff0bb 4%, #ffc065 59%, #f28f65 100%);
+  --card-accent: #b86f46;
+  --card-edge: #dfc0ad;
+  --card-tint: #faf5f1;
+  --card-tint-border: #ece0d7;
+  --card-ink: #6e4128;
   position: relative;
   display: flex;
   min-inline-size: 0;
   block-size: var(--role-height);
   min-block-size: var(--role-height);
   flex-direction: column;
-  gap: .37rem;
-  padding: .85rem;
-  border: 1px solid var(--card-ink);
-  border-radius: .9rem;
-  background-color: var(--card-color);
-  background-image: url("./assets/role-card-grain.png"), var(--card-gradient);
-  color: #271e19;
+  gap: .3rem;
+  padding: .92rem .96rem .78rem;
+  border: 1px solid var(--dashboard-line);
+  border-radius: .95rem;
+  background-color: #fff;
+  background-image: linear-gradient(to bottom, var(--card-edge) 0 2.5px, transparent 2.5px);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 3.5%);
+  color: #16171a;
+  transition: border-color 160ms ease, box-shadow 180ms ease, transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.role-card:hover {
+  border-color: #cfd2d8;
+  box-shadow: 0 8px 20px -12px rgb(15 23 42 / 14%), 0 2px 6px -2px rgb(15 23 42 / 5%);
+  transform: translateY(-1px);
 }
 
 .role-card[data-tone="1"] {
-  --card-color: #f0d3b1;
-  --card-ink: #674329;
-  --card-gradient:
-    radial-gradient(ellipse at 9% 105%, #fff3d8 4%, transparent 63%),
-    radial-gradient(ellipse at 99% -15%, #b78368 0%, transparent 62%),
-    linear-gradient(23deg, #f4e3c8, #ecc79f 57%, #dca986);
+  --card-accent: #8f7748;
+  --card-edge: #d8ccb2;
+  --card-tint: #f8f6f0;
+  --card-tint-border: #e7e1d4;
+  --card-ink: #5a4a2c;
 }
 
 .role-card[data-tone="2"] {
-  --card-color: #cfeee7;
-  --card-ink: #294f4c;
-  --card-gradient:
-    radial-gradient(ellipse at 63% 42%, #f3fffa 0%, transparent 56%),
-    radial-gradient(ellipse at 27% -12%, #8dcfcf 11%, transparent 64%),
-    linear-gradient(135deg, #f0fffa 15%, #c1e7e4 64%, #88b1c4);
+  --card-accent: #3d7d72;
+  --card-edge: #b4d4ce;
+  --card-tint: #f1f7f6;
+  --card-tint-border: #d8e8e4;
+  --card-ink: #27534c;
 }
 
 .role-card[data-tone="3"] {
-  --card-color: #dce8ff;
-  --card-ink: #30496c;
-  --card-gradient:
-    radial-gradient(ellipse at 85% 13%, #eaf9ff 8%, transparent 58%),
-    radial-gradient(ellipse at 84% 126%, #a0c4e0 0%, transparent 64%),
-    linear-gradient(145deg, #cadbff, #dcecff 51%, #9eb6ee);
+  --card-accent: #4c6ea3;
+  --card-edge: #bacbe3;
+  --card-tint: #f2f6fb;
+  --card-tint-border: #dae4f2;
+  --card-ink: #2d4770;
 }
 
 .role-card[data-tone="4"] {
-  --card-color: #e4e4e4;
-  --card-ink: #444;
-  --card-gradient:
-    radial-gradient(ellipse at 78% 32%, #fff 0%, transparent 58%),
-    radial-gradient(ellipse at -4% 15%, #c8c8c8 0%, transparent 64%),
-    linear-gradient(154deg, #eee 8%, #e4e4e4 57%, #c5c5c5);
+  --card-accent: #686b74;
+  --card-edge: #cfd1d6;
+  --card-tint: #f4f4f6;
+  --card-tint-border: #e2e3e8;
+  --card-ink: #3f4148;
 }
 
 .role-card[data-tone="5"] {
-  --card-color: #f9d8d8;
-  --card-ink: #70404d;
-  --card-gradient:
-    radial-gradient(ellipse at 27% -2%, #fff3dc 7%, transparent 54%),
-    radial-gradient(ellipse at 100% 100%, #e5aaa5 0%, transparent 67%),
-    linear-gradient(120deg, #ffe4d8, #f5cdd8 90%);
+  --card-accent: #a15a6a;
+  --card-edge: #dfbfc7;
+  --card-tint: #faf3f5;
+  --card-tint-border: #ecdae0;
+  --card-ink: #6b3643;
 }
 
 .role-card-top,
@@ -1094,13 +1096,19 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
   min-inline-size: 0;
   align-items: center;
   gap: .45rem;
-  color: var(--card-ink);
-  font-size: .75rem;
+  color: #4f525a;
+  font-size: .74rem;
   font-weight: 500;
 }
 
 .role-card-top { justify-content: space-between; }
-.role-card-bottom { margin-block-start: auto; padding-block-start: .3rem; }
+
+.role-card-bottom {
+  margin-block-start: auto;
+  padding-block-start: .56rem;
+  border-block-start: 1px solid #f0f1f3;
+  font-weight: 600;
+}
 
 .role-company,
 .role-card-bottom > :last-child {
@@ -1111,21 +1119,35 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 
 .role-company {
   display: inline-flex;
+  min-inline-size: 0;
   align-items: center;
-  justify-content: center;
-  block-size: 1.55rem;
-  padding: 0 .56rem;
+  gap: .34rem;
+  block-size: 1.5rem;
+  padding: 0 .54rem;
+  border: 1px solid var(--card-tint-border);
   border-radius: 999px;
-  background: rgb(255 255 255 / 66%);
-  font-size: .75rem;
+  background: var(--card-tint);
+  color: var(--card-ink);
+  font-size: .73rem;
   font-weight: 700;
   line-height: 1;
 }
 
+.role-company::before {
+  flex: none;
+  inline-size: .34rem;
+  block-size: .34rem;
+  border-radius: 50%;
+  background: var(--card-accent);
+  content: "";
+}
+
 .role-card .role-unread {
   flex: none;
-  font-size: .71rem;
+  color: var(--workspace-accent);
+  font-size: .7rem;
   font-weight: 700;
+  letter-spacing: .01em;
 }
 
 .role-card-controls {
@@ -1141,25 +1163,27 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  block-size: 1.55rem;
-  padding: 0 .56rem;
-  border: 0;
+  block-size: 1.5rem;
+  padding: 0 .54rem;
+  border: 1px solid var(--stage-border, #e2e4e8);
   border-radius: 999px;
-  background: var(--stage-bg, rgb(255 255 255 / 66%));
-  color: var(--stage-ink, var(--card-ink));
+  background: var(--stage-bg, #f4f4f6);
+  color: var(--stage-ink, #4f525a);
   font: inherit;
-  font-size: .75rem;
+  font-size: .72rem;
   font-weight: 700;
   line-height: 1;
   text-align: center;
   text-align-last: center;
   appearance: none;
   cursor: pointer;
-  transition: background-color 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .role-status-select:hover {
-  background: var(--stage-bg, rgb(255 255 255 / 88%));
+  border-color: var(--stage-border, #cfd2d8);
+  background: var(--stage-bg, #eceef2);
+  color: var(--stage-ink, #18181b);
 }
 
 .role-status-select option {
@@ -1231,13 +1255,14 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 .role-card p { margin: 0; }
 
 .role-card h3 {
-  margin-block-start: .18rem;
+  margin-block-start: .3rem;
   overflow: hidden;
   overflow-wrap: anywhere;
-  font-size: 1.08rem;
+  color: #141417;
+  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.23;
-  letter-spacing: -.026em;
+  line-height: 1.28;
+  letter-spacing: -.022em;
 }
 
 .role-card h3 > :first-child,
@@ -1252,7 +1277,7 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
   position: absolute;
   z-index: 1;
   inset: 0;
-  border-radius: .9rem;
+  border-radius: .95rem;
   content: "";
 }
 
@@ -1260,17 +1285,32 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 .role-card h3 a:focus-visible::after { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
 .role-card-location {
-  color: var(--card-ink);
-  font-size: .82rem;
+  color: var(--dashboard-muted);
+  font-size: .79rem;
+  font-weight: 500;
+  line-height: 1.35;
   overflow-wrap: anywhere;
   -webkit-line-clamp: 1;
 }
 
-.role-card-found { color: var(--card-ink); font-size: .75rem; }
+.role-card-found {
+  color: #7d818a;
+  font-size: .72rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
 
-.role-card-bottom .ui-icon { flex: none; font-size: .95rem; }
+.role-card-bottom .ui-icon {
+  flex: none;
+  color: #82868f;
+  font-size: .9rem;
+  transition: color 150ms ease, transform 160ms ease;
+}
+
 .role-card-bottom .role-external { order: 2; margin-inline-start: auto; }
-.role-card-bottom .dashboard-deadline-urgent { color: #82343a; }
+.role-card:hover .role-external { color: var(--workspace-accent); transform: translate(1.5px, -1.5px); }
+.role-card-bottom .dashboard-deadline-urgent { color: #a3323b; font-weight: 700; }
+.role-card-bottom .dashboard-deadline-missing { color: #8b8f98; font-weight: 500; }
 .dashboard-page .view-all-button {
   min-block-size: 2.08rem;
   padding: .34rem .9rem;
@@ -3607,24 +3647,22 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 }
 
 .loading-role {
-  --loading-tone: #efdbbc;
-  display: grid;
-  align-content: start;
-  gap: .65rem;
+  --loading-tone: #ececef;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
   block-size: 100%;
-  padding: .85rem;
-  border: 1px solid color-mix(in srgb, var(--loading-tone) 78%, #fff);
-  border-radius: .9rem;
-  background: linear-gradient(155deg, #fff 8%, color-mix(in srgb, var(--loading-tone) 46%, #fff));
+  padding: .92rem .96rem .78rem;
+  border: 1px solid var(--dashboard-line);
+  border-radius: .95rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 3.5%);
 }
 
-.role-slot:nth-child(2) .loading-role { --loading-tone: #e2e2e6; }
-.role-slot:nth-child(3) .loading-role { --loading-tone: #cee6da; }
-
-.loading-role i { inline-size: 2rem; block-size: 2rem; border-radius: .55rem; }
-.loading-role span:nth-child(2) { inline-size: 82%; block-size: .9rem; margin-block-start: .2rem; }
-.loading-role span:nth-child(3) { inline-size: 62%; }
-.loading-role span:last-child { inline-size: 38%; margin-block-start: 1.25rem; }
+.loading-role i { inline-size: 4.8rem; block-size: 1.45rem; border-radius: 999px; }
+.loading-role span:nth-child(2) { inline-size: 86%; block-size: .92rem; margin-block-start: .3rem; }
+.loading-role span:nth-child(3) { inline-size: 58%; block-size: .68rem; }
+.loading-role span:last-child { inline-size: 42%; block-size: .65rem; margin-block-start: auto; }
 
 .loading-company .company-avatar { inline-size: 2.5rem; block-size: 2.5rem; border-radius: .8rem; }
 .loading-company > div span { inline-size: min(100%, 12rem); }

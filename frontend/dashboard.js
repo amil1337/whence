@@ -294,7 +294,7 @@ const missingLocations = new Set(["", "not listed", "not specified", "not found"
 
 function deadlineLabel(value) {
   const normalized = (value || "").trim();
-  if (missingDeadlines.has(normalized.toLowerCase())) return node("span", "Deadline not found");
+  if (missingDeadlines.has(normalized.toLowerCase())) return node("span", "Deadline not found", "dashboard-deadline-missing");
   const date = deadlineDate(normalized);
   if (!date) return node("span", normalized);
 
