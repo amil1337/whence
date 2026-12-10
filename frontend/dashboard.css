@@ -2409,6 +2409,34 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
   margin-block-start: 0;
 }
 
+.catalog-skeleton-pill {
+  display: inline-block;
+  block-size: 2.05rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #eff0f3 25%, #f7f8fa 50%, #eff0f3 75%);
+  background-size: 200% 100%;
+  animation: catalog-shimmer 1.2s ease-in-out infinite;
+}
+
+.dashboard-page .button.is-loading {
+  gap: .45rem;
+}
+
+.dashboard-page .button.is-loading::before {
+  inline-size: .85rem;
+  block-size: .85rem;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: scan-spin .75s linear infinite;
+  content: "";
+}
+
+@keyframes catalog-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
 #company-catalog-options {
   display: flex;
   flex-wrap: wrap;

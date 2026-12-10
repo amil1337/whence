@@ -1552,16 +1552,39 @@ function openEditor(mode, company = null) {
   }
 }
 
+let cachedCompanyCatalog = null;
+
+function renderCatalogSkeleton() {
+  const widths = [5.4, 7.2, 6.1, 8.0, 5.8, 6.8, 7.5, 5.2];
+  companyCatalogOptions.replaceChildren(
+    ...widths.map((width) => {
+      const pill = node("span", "", "catalog-skeleton-pill");
+      pill.style.inlineSize = `${width}rem`;
+      pill.setAttribute("aria-hidden", "true");
+      return pill;
+    }),
+  );
+}
+
 async function loadCompanyCatalog(currentEditor) {
-  renderCompanyCatalog(currentEditor, []);
   setFeedback("company-form-status", "");
+  if (cachedCompanyCatalog !== null) {
+    renderCompanyCatalog(currentEditor, cachedCompanyCatalog);
+    setFeedback("company-form-status", companyCatalogOptions.childElementCount ? "" : "No companies are available in the catalog yet.");
+    return;
+  }
+  renderCatalogSkeleton();
   try {
     const companies = await api("/api/companies/catalog");
+    cachedCompanyCatalog = companies;
     if (editor !== currentEditor) return;
     renderCompanyCatalog(currentEditor, companies);
     setFeedback("company-form-status", companyCatalogOptions.childElementCount ? "" : "No companies are available in the catalog yet.");
   } catch (error) {
-    if (editor === currentEditor) setFeedback("company-form-status", error.message);
+    if (editor === currentEditor) {
+      companyCatalogOptions.replaceChildren();
+      setFeedback("company-form-status", error.message);
+    }
   }
 }
 
@@ -1661,22 +1684,14 @@ function chooseCompanyMode(mode) {
 }
 
 async function saveCatalogCompanies(companies) {
-  let added = 0;
-  let duplicates = 0;
-  const errors = [];
-  for (const company of companies) {
-    try {
-      await api("/api/companies", { method: "POST", data: company });
-      added++;
-    } catch (error) {
-      if (error.status !== 409) {
-        errors.push(company.name + " · " + error.message);
-        continue;
-      }
-      duplicates++;
-    }
-  }
-  return { added, duplicates, errors };
+  const lines = companies
+    .map((company) => `${String(company.name || "").replaceAll("|", "-")} | ${company.url}`)
+    .join("\n");
+  const result = await api("/api/companies/bulk", { method: "POST", data: { lines } });
+  const errors = (result.results || [])
+    .filter((item) => item.status === "error")
+    .map((item) => `${item.name || "Line " + item.line} · ${item.message}`);
+  return { added: result.added || 0, duplicates: result.duplicates || 0, errors };
 }
 
 companyEditor.addEventListener("cancel", (event) => {
@@ -1712,12 +1727,10 @@ companyForm.addEventListener("submit", async (event) => {
   let focusTarget;
   state.busy = true;
   submit.disabled = cancel.disabled = deleteFromEditor.disabled = true;
+  submit.classList.add("is-loading");
+  submit.textContent = editing ? "Saving…" : "Adding…";
   updateActions();
-  if (mode === "catalog") {
-    focusTarget = closeEditor();
-  } else {
-    setFeedback("company-form-status", "");
-  }
+  setFeedback("company-form-status", "");
 
   try {
     const path = bulk ? "/api/companies/bulk" : editing
@@ -1732,6 +1745,7 @@ companyForm.addEventListener("submit", async (event) => {
       }
     } else if (bulk) {
       const result = await api(path, { method: "POST", data });
+      if (result.added) cachedCompanyCatalog = null;
       const rejected = result.results.filter((line) => line.status === "error");
       if (rejected.length) {
         const lines = data.lines.split(/\r?\n/);
@@ -1753,9 +1767,10 @@ companyForm.addEventListener("submit", async (event) => {
       }
     } else {
       const saved = await api(path, { method: editing ? "PATCH" : "POST", data });
+      cachedCompanyCatalog = null;
       toast = { label: "Companies", title: editing ? "Company updated" : "Company added", detail: saved.name, tone: "success" };
     }
-    if (mode !== "catalog") focusTarget = closeEditor();
+    focusTarget = closeEditor();
     setFeedback("companies-feedback", "");
     if (companiesModal.open) setFeedback("companies-modal-feedback", "");
     if (toast) showStatusPopup(toast);
@@ -1765,14 +1780,12 @@ companyForm.addEventListener("submit", async (event) => {
       showRefreshError(error);
     }
   } catch (error) {
-    if (mode === "catalog") {
-      showStatusPopup({ label: "Companies", title: "Couldn’t add companies", detail: error.message, tone: "error" });
-    } else {
-      setFeedback("company-form-status", error.message);
-    }
+    setFeedback("company-form-status", error.message);
     if (error.status === 403) refresh().catch(() => {});
   } finally {
     state.busy = false;
+    submit.classList.remove("is-loading");
+    submit.textContent = editing ? "Save changes" : "Add";
     submit.disabled = cancel.disabled = deleteFromEditor.disabled = false;
     updateActions();
     if (focusTarget) (focusTarget.isConnected ? focusTarget : byId("manage-companies")).focus();
