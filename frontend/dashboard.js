@@ -1538,7 +1538,6 @@ function openEditor(mode, company = null) {
   if (editing && company) {
     companyForm.elements.name.value = company.name || "";
     companyForm.elements.url.value = company.url || "";
-    companyForm.elements.keywords.value = company.keywords || "";
   }
   updateEditorMode(mode);
   updateActions();
@@ -1647,7 +1646,6 @@ function updateEditorMode(mode) {
   const catalog = mode === "catalog";
   const showFields = single || editing;
   byId("company-fields").hidden = !showFields;
-  byId("keywords-field").hidden = !showFields;
   byId("bulk-field").hidden = !bulk;
   byId("company-catalog-field").hidden = !catalog;
   byId("delete-company-from-editor").hidden = !editing;
@@ -1657,7 +1655,6 @@ function updateEditorMode(mode) {
   byId("company-mode-bulk").setAttribute("aria-pressed", String(bulk));
   byId("company-mode-catalog").setAttribute("aria-pressed", String(catalog));
   companyForm.elements.name.disabled = companyForm.elements.url.disabled = !showFields;
-  companyForm.elements.keywords.disabled = !showFields;
   companyForm.elements.lines.disabled = !bulk;
   byId("company-editor-title").textContent = editing ? "Edit company" : "Add company";
   byId("save-company").textContent = editing ? "Save changes" : "Add";

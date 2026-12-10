@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./styles.css?v=tracker-4">
   <link rel="stylesheet" href="./dashboard.css?v=workspace-119">
   <script src="./api.js" defer></script>
-  <script src="./dashboard.js?v=workspace-128" defer></script>
+  <script src="./dashboard.js?v=workspace-129" defer></script>
 </head>
 <body class="dashboard-page" data-dashboard-loading>
   <svg class="workspace-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -180,12 +180,8 @@
               <label class="auth-field"><span>Company name</span><input name="name" type="text" maxlength="150" required></label>
               <label class="auth-field"><span>Career page URL</span><input name="url" type="url" required></label>
             </div>
-            <label class="auth-field" id="keywords-field">
-              <span>Extra keywords <small>(optional, comma-separated)</small></span>
-              <input name="keywords" type="text" maxlength="300">
-            </label>
             <label class="auth-field" id="bulk-field" hidden>
-              <span>One company per line <small id="bulk-format">Company name | Career URL | Optional keywords</small></span>
+              <span>One company per line <small id="bulk-format">Company name | Career URL</small></span>
               <textarea name="lines" rows="4" maxlength="30000" required disabled aria-describedby="bulk-format"></textarea>
             </label>
             <div class="auth-field" id="company-catalog-field" hidden>
@@ -234,7 +230,7 @@
             <label class="roles-modal-search companies-modal-search">
               <svg class="ui-icon" aria-hidden="true"><use href="#icon-search"/></svg>
               <span class="dashboard-sr-only">Search companies</span>
-              <input id="companies-modal-search" type="search" placeholder="Search by name, domain, or keyword…" autocomplete="off">
+              <input id="companies-modal-search" type="search" placeholder="Search by name or domain…" autocomplete="off">
             </label>
           </div>
           <p class="dashboard-feedback-text companies-modal-feedback" id="companies-modal-feedback" role="status" hidden></p>
