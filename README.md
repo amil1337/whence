@@ -1,6 +1,6 @@
 # Custom URL Internship Tracker
 
-Save career pages, scan them for open internships, and keep track of which postings are new. FastAPI runs locally and stores tracker data in Turso. Scans use headless Chromium and send filtered career page content to Google Gemini. FastAPI serves the Whence frontend and its API from the same address.
+Save career pages, scan them for open internships, and keep track of which postings are new. FastAPI runs locally or on Heroku and stores tracker data in Turso. Scans use headless Chromium and send filtered career page content to Google Gemini. In production, Vercel (`https://whence.vercel.app`) serves static assets and proxies HTML entry pages and `/api/*` to the Heroku Docker backend (`https://whence-9231af2beeb0.herokuapp.com`).
 
 ## Run on Windows
 
@@ -46,8 +46,9 @@ Fill in TURSO_DATABASE_URL, TURSO_AUTH_TOKEN, and GEMINI_API_KEY in .env, then r
 Open Whence from the running server and sign up or use your existing tracker account. The first account takes ownership of any unassigned companies, postings, and scan history. Each later account starts with its own empty tracker. Returning to the site while signed in opens the dashboard. Sessions last 14 days and renew when you open the dashboard with seven days or less remaining.
 
 - Add a company name and its career page URL. Select **Scan** for a company or **Scan All Now** for every company in sequence. Each company reports its own result.
-- Choose **Add company** or **Bulk add** in the **Companies** section. Bulk Add accepts one company per line in `Company Name | Career URL | optional keywords` format. Bad lines and duplicates are reported while valid companies are still added. Select rows or **Select All**, then **Delete Selected** to remove several companies and their saved roles together.
-- Add optional comma-separated extra keywords for a company, or use **Edit Keywords** later. These expand the local candidate filter and allow matching open roles beyond internships.
+- Choose **Add** in the **Companies** section to switch between **Single add**, **Bulk add** (`Company Name | Career URL`), and **From database** (shared company catalog). Bad lines and duplicates are reported while valid companies are still added. Use **Manage** to edit or bulk-delete companies and their saved roles.
+- Choose target internship fields during sign up or update them anytime in **Settings** (including custom fields like `Cybersecurity` or `Frontend`).
+- Dashboard scans run asynchronously (`?background=1`, HTTP `202`) and stream live progress via `/api/scan-status` so long scans never hit Heroku's 30-second HTTP timeout.
 - **New Only** shows unread postings. **Mark All as Read** clears their badges. Rescanning preserves the found date and read status for each matching company, title, and URL.
 - **Clear Found Roles** removes all saved postings after confirmation. A later scan can add them again.
 - **Last Scanned** shows the last successful scan, including a scan with no matches. Dates are stored in UTC and displayed in your browser's local time.
@@ -69,11 +70,11 @@ Set credentials for each selected channel in the project’s `.env` file. Restar
 
 Enable the **Scan schedule** switch to configure delivery channels, recipients, and the scan interval; when the switch is off (or no companies are tracked), the form section is disabled. Each channel's recipient field is enabled only when that channel is selected. **Send test notification** uses the selected channels and the recipients currently in the form, reports each delivery separately, and leaves the schedule and its latest scan result as they were.
 
-Both scheduled automatic scans and manual scans (**Scan** / **Scan all**) send a report to each selected channel when Automatic alerts are enabled. Delivery failures on scheduled scans retry on the affected channel after the next scheduled scan. The panel shows the latest scheduled scan result.
+Both scheduled automatic scans and manual scans (**Scan** / **Scan all**) send a report to each selected channel when Automatic alerts are enabled (including a summary when 0 new roles are found). Scheduled scans run sequentially (`concurrency = 1`) to stay within 512MB dyno memory limits. Delivery failures on scheduled scans retry on the affected channel after the next scheduled scan. The panel shows the latest scheduled scan result.
 
-## Usage & limits
+## Usage & Activity
 
-Select **Usage & limits** in the dashboard navigation to see your current quota usage from `GET /api/usage`. Accounts can track up to **20 companies** (`POST /api/companies` and `POST /api/companies/bulk` enforce the limit with HTTP `403`, and bulk adds fill any remaining slots before reporting excess lines). Manual and bulk scans (`POST /api/companies/{company_id}/scan` and `POST /api/companies/scan-all`) share a dynamic daily limit of **`company count × 3` scans per UTC day**, resetting at `00:00 UTC`. When the daily limit is reached—or when fewer scans remain than a full **Scan all** batch requires—the API returns HTTP `429` and the dashboard disables the affected buttons. Scheduled automatic alert scans are excluded from daily scan limits.
+Select **Usage & Activity** in the dashboard navigation to view your quota usage from `GET /api/usage` and recent activity log. Accounts can track up to **20 companies** (`POST /api/companies` and `POST /api/companies/bulk` enforce the limit with HTTP `403`, and bulk adds fill any remaining slots before reporting excess lines). Manual and bulk scans (`POST /api/companies/{company_id}/scan` and `POST /api/companies/scan-all`) share a dynamic daily limit of **`company count × 3` scans per UTC day**, resetting at `00:00 UTC`. When the daily limit is reached—or when fewer scans remain than a full **Scan all** batch requires—the API returns HTTP `429` and the dashboard disables the affected buttons. Scheduled automatic alert scans are excluded from daily scan limits.
 
 ## How scanning works
 

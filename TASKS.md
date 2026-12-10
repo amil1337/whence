@@ -1,3 +1,42 @@
+# Pending Handoff — Found roles kartlarının yeni dizaynı
+
+**Status:** Gözləmədə (Növbəti agent üçün tapşırıq).
+
+## Tapşırıq
+- Dashboard-dakı **Found roles** bölməsində görünən rol kartlarına (`.role-card`, `frontend/dashboard.css`, `frontend/dashboard.js`) **yeni, fərqli və gözü yormayan** bir dizayn tətbiq et.
+- Dizayn şablon "AI slop" (həddindən artıq parlaq neon/gradient, lazımsız glow, həddən artıq bəzək) kimi görünməsin — sakit, təmiz, tipografiyası güclü, oxunaqlı və Whence-in ümumi minimal estetikasına uyğun olsun.
+- Bütün mövcud məlumatlar və funksionallıq qorunsun: şirkət adı, `New` nişanı, status seçimi (`Not applied`, mavi `Applied`, `Interview`, `Offer`, `Rejected`), elan başlığı linki, məkan, tapılma tarixi, son müraciət tarixi (`Due ...` / `Expired ...` / `Deadline not found`) və xarici keçid ikonu.
+- Hover blur effekti **geri qaytarılmasın** (əvvəl qəsdən silinib).
+- Yüklənmə skeleton kartlarının ölçüləri (`.loading-role`) real kartlarla uyğun qalsın, desktop və mobil karusel görünüşü pozulmasın.
+- Dəyişikliyi təmiz və asanlıqla geri qaytarıla bilən (revert edilə bilən) şəkildə et — istifadəçi bəyənməsə əvvəlki versiyaya qayıdacaq.
+- `frontend/dashboard.css` / `frontend/dashboard.js` dəyişdikdə `frontend/dashboard.html` (və lazımsa `frontend/index.html`) içindəki `?v=` versiyalarını yenilə, `node --check` yoxla və `main`-ə push et.
+
+---
+
+# Production deploy, responsivlik, skan stabilliyi və UI/UX — 10 dekabr 2026
+
+**Status:** Tamamlandı (10 dekabr 2026).
+
+### Deployment və arxitektura
+- **Canlı URL:** `https://whence.vercel.app` (Vercel frontend, Root Directory: `frontend/`) → `https://whence-9231af2beeb0.herokuapp.com` (Heroku `whence` app, **Basic** 512MB RAM Docker dyno) → **Turso** DB.
+- **GitHub:** `https://github.com/amil1337/whence.git` (`main` branch-ə push həm Vercel, həm Heroku auto-deploy-unu işə salır; Vercel ~10s, Heroku Playwright Docker build-i ~2–3 dəq çəkir).
+- [frontend/vercel.json](frontend/vercel.json): `rewrites`-dan `routes`-a keçirildi ki, `/`, `/index.html`, `/auth.html`, `/dashboard`, `/dashboard.html` və `/api/*` statik fayllardan (`handle: filesystem`) **əvvəl** Heroku-ya proxy olunsun (aktiv sessiya ilə Back basanda landing page-ə düşmə və `/dashboard.html` statik sızması həll olundu).
+
+### Skaner, bildirişlər və backend düzəlişləri
+- **Background scan (`?background=1`):** [main.py](main.py) və [frontend/dashboard.js](frontend/dashboard.js) — manual skanlar `202 Accepted` qaytarıb arxa planda işləyir və `/api/scan-status` polling-i ilə izlənir (Heroku-nun 30s `H12 Request timeout` limiti aradan qaldırıldı).
+- **Scraper dayanıqlığı:** [scraper.py](scraper.py) — `Load more` üçün `5s` timeout + `scroll_into_view_if_needed` + overlay altında DOM `el.click()` fallback; filtr bərpası zamanı `page.go_back()` recovery (`403` əleyhinə); kiçik 1-səhifəlik siyahılarda (`<= 40` elan, pagination/load-more yoxdursa) AI filtr axtarışını ötürmə (`is_small_single_page_list`).
+- **Custom `target_fields` düzəlişləri:** [role_categories.py](role_categories.py) — `Cybersecurity`, `Frontend` kimi custom sahələrin `software`-ə çevrilməsi dayandırıldı; [scraper.py](scraper.py) — custom sahələr seçiləndə `verified_roles`-un filtrsiz sızması düzəldildi.
+- **Automatic alerts & Gmail:** [notifications.py](notifications.py) və [main.py](main.py) — `0` yeni elan tapılanda da xülasə mesajı göndərilir; planlı skanlar 512MB dyno-da OOM olmaması üçün `concurrency = 1` ilə işləyir; `run_due_alert` bütün xətaları tutub statusa yazır və startup-da `recover_interrupted_runs()` yarımçıq qalmış `"Scanning career pages…"` statusunu təmizləyir; `send_gmail`-ə `Whence <email>` `From`, `Date`, `Message-ID` və HTML versiyası əlavə olundu.
+
+### Frontend, Landing page və Dashboard UI/UX
+- **View all roles pop-up:** Rəngli kart grid-i əvəzinə yuxarıdan aşağıya sadə list görünüşü (xarici ox ikonu olmadan) tətbiq edildi; rol kartlarındakı hover blur effekti silindi.
+- **Add company pop-up:** 3-lü segmented toggle (`Single add` | `Bulk add` | `From database`) əlavə olundu, Companies toolbar-dakı duplikat `Choose from database` düyməsi və `Extra keywords` sahəsi UI-dan çıxarıldı. `From database` əlavəsi tək `POST /api/companies/bulk` sorğusuna keçirildi, kataloq skeleton + sessiya cache əlavə olundu.
+- **Ümumi loading spinner-lər:** Bütün asinxron əməliyyatlara (`Add/Save`, `Delete`, `Settings`, `Alerts`, `Test notification`, `Sign out`, `Auth`) vahid `.is-loading` spinner + vəziyyət mətni əlavə edildi.
+- **Responsivlik və navbarlar:** Landing page telefon animasiyası ([frontend/showcase.js](frontend/showcase.js)) mobil viewport hündürlüyü sıçramalarına qarşı stabilləşdirildi; mobil ekranlarda hamburger menyular tam silindi (landing-də loqo + `Get started`, dashboard-da sticky navbar-da loqo + `Report` + `Account`); mobildə `Found roles` filtrləri dairəvi `<select>` pill-ə keçirildi.
+- **Digər UI düzəlişləri:** `Applied` statusu mavi palitraya keçirildi; `Usage & limits` və `Activity` sidebar linkləri **Usage & Activity** altında birləşdirildi; `#overview` scroll-spy xətası düzəldildi; `Activity` filtr toggle-ı başlığın yanına alındı; `#auth-verify-email` normal font weight (`400`) edildi; Landing page-də **About** və **Guide** bölmələri yeniləndi (sağ telefondakı ad `Jafar` edildi).
+
+---
+
 # Dashboard UX, Telegram/Gmail bildirişləri və ümumi status popup — 8 dekabr 2026
 
 **Status:** Tamamlandı (8 dekabr 2026).
