@@ -192,6 +192,29 @@ class ScanPersistenceTests(unittest.TestCase):
         self.assertEqual(succeeded["coverage_status"], "partial")
         self.assertIn("HTTP 503", logs.output[0])
 
+    def test_background_scan_returns_202_and_completes_via_scan_status(self):
+        database.add_company("Example", CAREER_URL)
+        self.sign_up()
+        summary = {"coverage_status": "exhausted", "found_count": 1}
+        role = scraper.Internship(title="Engineering Intern", url=POSTING_URL, location="Baku")
+        with (
+            patch.object(main, "get_api_key", return_value="test-key"),
+            patch.object(main, "scan_career_page", return_value=([role], summary, {})),
+        ):
+            response = self.client.post("/api/companies/scan-all?background=1")
+            self.assertEqual(response.status_code, 202)
+            self.assertTrue(response.json()["started"])
+            status = {}
+            for _ in range(80):
+                status = self.client.get("/api/scan-status").json()
+                if not status.get("active"):
+                    break
+                time.sleep(0.02)
+            self.assertFalse(status["active"])
+            self.assertEqual(status["outcome"], "complete")
+            self.assertEqual(len(status["results"]), 1)
+            self.assertEqual(status["results"][0]["new_count"], 1)
+
 
 class ScraperRetryTests(unittest.IsolatedAsyncioTestCase):
     async def test_navigation_retries_transient_http_but_not_not_found(self):

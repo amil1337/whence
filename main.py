@@ -94,9 +94,16 @@ async def lifespan(app):
     try:
         yield
     finally:
+        tasks = []
         for slot in app.state.account_scans.values():
             slot["cancelled"].set()
+            bg_task = slot.get("task")
+            if bg_task and not bg_task.done():
+                bg_task.cancel()
+                tasks.append(bg_task)
         alert_stop.set()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
         await task
 
 
@@ -785,14 +792,81 @@ async def scan_companies(app, account_id, company_id=None, *, queue_alerts=False
             }
 
 
+async def _run_background_scan(app, account_id, company_id=None):
+    try:
+        await scan_companies(app, account_id, company_id)
+    except (HTTPException, asyncio.CancelledError):
+        pass
+    except Exception:
+        pass
+
+
+async def start_background_scan(app, account_id, company_id=None):
+    slot = get_account_scan(app, account_id)
+    if slot["lock"].locked() or slot["status"].get("active"):
+        raise HTTPException(409, "A scan is already running.")
+
+    if company_id is None:
+        targets = await run_in_threadpool(database.list_companies, account_id)
+    else:
+        company = await run_in_threadpool(database.get_company, company_id, account_id)
+        if company is None:
+            raise HTTPException(404, "Company not found.")
+        targets = [company]
+
+    started_at = datetime.now(timezone.utc).isoformat()
+    if not targets:
+        return {"results": [], "cancelled": False, "started_at": started_at}
+
+    if not get_api_key():
+        raise HTTPException(503, "Set GEMINI_API_KEY and restart the server to run scans.")
+
+    current_usage = await run_in_threadpool(database.get_usage, account_id)
+    if not current_usage["unlimited"]:
+        remaining = current_usage["daily_scans_remaining"]
+        daily_limit = current_usage["daily_scan_limit"]
+        used = current_usage["daily_scans_used"]
+        if remaining <= 0:
+            raise HTTPException(
+                429,
+                f"Daily scan limit reached ({used}/{daily_limit} used). Resets at 00:00 UTC.",
+            )
+        if company_id is None and remaining < len(targets):
+            noun = "scan" if remaining == 1 else "scans"
+            raise HTTPException(
+                429,
+                f"Only {remaining} daily {noun} remaining ({used}/{daily_limit} used), "
+                f"but scanning all requires {len(targets)}. Scan individual companies or wait until 00:00 UTC.",
+            )
+
+    slot["cancelled"].clear()
+    slot["status"] = {
+        "active": True,
+        "started_at": started_at,
+        "company": targets[0]["name"] if len(targets) == 1 else None,
+        "phase": "prepare",
+        "total": len(targets),
+        "completed": 0,
+        "message": "Preparing the list of companies.",
+        "logs": [],
+        "updated_at": started_at,
+    }
+    slot["task"] = asyncio.create_task(_run_background_scan(app, account_id, company_id))
+    return JSONResponse({"started": True, "active": True, "started_at": started_at}, status_code=202)
+
+
 @app.post("/api/companies/scan-all")
-async def scan_all(request: Request, account: Account):
+async def scan_all(request: Request, account: Account, background: bool = False):
+    if background:
+        return await start_background_scan(request.app, account["id"])
     return await scan_companies(request.app, account["id"])
 
 
 @app.post("/api/companies/{company_id}/scan")
-async def scan_one(company_id: UUID, request: Request, account: Account):
+async def scan_one(company_id: UUID, request: Request, account: Account, background: bool = False):
     request.state.activity_target_id = str(company_id)
+    if background:
+        return await start_background_scan(request.app, account["id"], company_id)
     return await scan_companies(request.app, account["id"], company_id)
 
 

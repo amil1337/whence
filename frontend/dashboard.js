@@ -2028,22 +2028,34 @@ async function syncScan() {
     showScanFeedback(state.stopRequested ? "Stopping after the current operation…" : "");
   } else if (state.scanning && !state.busy) {
     if (progress.outcome === "complete" || progress.outcome === "cancelled") await finishScan(progress);
-    else showScanResult({ title: "Scan status unavailable", outcome: "error", notes: [progress.message] });
+    else {
+      showScanResult({
+        title: progress.outcome === "error" ? "Scan could not run" : "Scan status unavailable",
+        outcome: "error",
+        notes: [progress.message],
+      });
+    }
   }
 }
 
 async function runScan(company) {
   if (state.busy || state.scanning) return;
-  const path = company ? "/api/companies/" + company.id + "/scan" : "/api/companies/scan-all";
+  const path = (company ? "/api/companies/" + company.id + "/scan" : "/api/companies/scan-all") + "?background=1";
   closeConfirmation();
   pendingScanRefresh = null;
   state.busy = state.scanning = true;
   updateActions();
   openScanProgress({ phase: "prepare", company: company?.name });
-  scanTimer = window.setTimeout(monitorScan, 250);
 
   try {
-    await finishScan(await api(path, { method: "POST" }));
+    const response = await api(path, { method: "POST" });
+    if (response?.started) {
+      state.busy = false;
+      updateActions();
+      scanTimer = window.setTimeout(monitorScan, 250);
+      return;
+    }
+    await finishScan(response);
   } catch (error) {
     showScanResult({ title: "Scan could not run", outcome: "error", notes: [error.message] });
     if (error.status === 429) refresh().catch(() => {});
