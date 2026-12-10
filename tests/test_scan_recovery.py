@@ -667,11 +667,11 @@ class ScanPerformanceOptimizationTests(unittest.IsolatedAsyncioTestCase):
             signup = client.post("/api/auth/signup", json={
                 "first_name": "Field", "last_name": "Owner",
                 "email": "fields@example.com", "password": "sample-test-password",
-                "target_fields": ["software", "Biotech"],
+                "target_fields": ["software", "Cybersecurity", "Biotech"],
                 "verification_code": seed_signup_code("fields@example.com"),
             })
             self.assertEqual(signup.status_code, 201)
-            self.assertEqual(signup.json()["target_fields"], ["software", "Biotech"])
+            self.assertEqual(signup.json()["target_fields"], ["software", "Cybersecurity", "Biotech"])
 
             # Overlong custom field rejected with 422.
             self.assertEqual(client.patch("/api/auth/account", json={

@@ -178,6 +178,9 @@ def normalize_category(value, title=""):
     return infer_role_category(title)
 
 
+_CATEGORY_LABELS = {label.lower(): category_id for category_id, label in ROLE_CATEGORIES}
+
+
 def normalize_target_fields(values):
     if not values:
         return []
@@ -188,7 +191,7 @@ def normalize_target_fields(values):
         if not text:
             continue
         lowered = text.lower()
-        resolved = lowered if lowered in ROLE_CATEGORY_IDS else _CATEGORY_ALIASES.get(lowered)
+        resolved = lowered if lowered in ROLE_CATEGORY_IDS else _CATEGORY_LABELS.get(lowered)
         item = resolved if resolved else text[:50]
         key = item.lower()
         if key not in seen:

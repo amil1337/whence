@@ -3441,6 +3441,7 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 
   .workspace-mobile-brand {
     display: inline-flex;
+    flex: none;
     align-items: center;
     align-self: center;
     gap: .375rem;
