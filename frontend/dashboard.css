@@ -1186,10 +1186,10 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 
 :is(.role-status-select, .pipeline-status-select, .pipeline-stage, .pipeline-bar-segment)[data-stage="applied"],
 :is(.role-status-select, .pipeline-status-select)[data-status="applied"] {
-  --stage-color: #27272a;
-  --stage-bg: #f1f1f4;
-  --stage-border: #d4d4d8;
-  --stage-ink: #18181b;
+  --stage-color: #2563eb;
+  --stage-bg: #eff6ff;
+  --stage-border: #bfdbfe;
+  --stage-ink: #1d4ed8;
 }
 
 :is(.role-status-select, .pipeline-status-select, .pipeline-stage, .pipeline-bar-segment)[data-stage="interview"],
