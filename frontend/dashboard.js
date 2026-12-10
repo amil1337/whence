@@ -1054,7 +1054,7 @@ function renderUsage(usage) {
         node("span", "", index < dailyUsed ? "is-used" : ""),
       ),
     );
-    const usageLabel = `Usage & limits: Admin unlimited, ${count} companies tracked, ${dailyUsed} scans today`;
+    const usageLabel = `Usage & Activity: Admin unlimited, ${count} companies tracked, ${dailyUsed} scans today`;
     usageLink.setAttribute("aria-label", usageLabel);
     usageLink.title = usageLabel;
     return;
@@ -1093,7 +1093,7 @@ function renderUsage(usage) {
     ...Array.from({ length: totalTicks }, (_, index) => node("span", "", index < usedTicks ? "is-used" : "")),
   );
 
-  const usageLabel = `Usage & limits: ${dailyUsed} of ${dailyLimit} daily scans used (${dailyRemaining} remaining), ${count} of ${limit} companies tracked`;
+  const usageLabel = `Usage & Activity: ${dailyUsed} of ${dailyLimit} daily scans used (${dailyRemaining} remaining), ${count} of ${limit} companies tracked`;
   usageLink.setAttribute("aria-label", usageLabel);
   usageLink.title = usageLabel;
 }
