@@ -628,7 +628,7 @@ async def scan_companies(app, account_id, company_id=None, *, queue_alerts=False
                 ordered_results = [None] * total
                 ordered_new_roles = [[] for _ in range(total)]
                 target_fields = await run_in_threadpool(database.get_account_target_fields, account_id)
-                concurrency = min(SCAN_CONCURRENCY, total)
+                concurrency = 1 if queue_alerts else min(SCAN_CONCURRENCY, total)
                 semaphore = asyncio.Semaphore(concurrency)
                 launch_lock = asyncio.Lock()
                 db_lock = asyncio.Lock()

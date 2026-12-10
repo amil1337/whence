@@ -124,6 +124,19 @@ class AutomaticAlertTests(unittest.TestCase):
             with database.connect() as conn:
                 self.assertEqual(conn.execute("SELECT COUNT(*) FROM alert_outbox").fetchone()[0], 0)
 
+    def test_scheduled_scan_sends_summary_when_no_new_roles_found(self):
+        with patch.object(notifications, "send_telegram") as send:
+            response = self.client.put("/api/alerts", json={
+                "enabled": True, "channel": "telegram", "interval_hours": 24,
+            })
+            self.assertEqual(response.status_code, 200)
+            with patch.object(main, "scan_career_page", return_value=([], {"coverage_status": "exhausted", "found_count": 0}, {})):
+                with database.connect() as conn:
+                    conn.execute("UPDATE alert_schedule SET next_run_at = 0")
+                self.wait_for_status("Summary sent via Telegram.")
+            send.assert_called_once()
+            self.assertIn("0 new roles", send.call_args.args[2])
+
 
 class DeliveryTests(unittest.TestCase):
     def test_personal_telegram_username_resolves_only_matching_private_chat(self):

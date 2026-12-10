@@ -650,15 +650,29 @@ def test_alert_delivery(data: DeliverySettings, request: APIRequest, account: Ac
     return {"results": results}
 
 
-def deliver_pending(account_id):
+def recover_interrupted_runs():
+    with database.connect() as conn:
+        conn.execute(
+            """
+            UPDATE alert_schedule
+            SET last_status = 'Previous scan was interrupted by a server restart.'
+            WHERE last_status = 'Scanning career pages…'
+            """
+        )
+
+
+def deliver_pending(account_id, results=None):
     messages = []
     failed = False
     enabled = False
+    had_pending = False
     for channel, flag in CHANNEL_FLAGS.items():
         schedule, roles = pending_roles(account_id)
         if schedule is None:
             break
         enabled = True
+        if roles:
+            had_pending = True
         if channel not in selected_channels(schedule):
             continue
         undelivered = [role for role in roles if not (role["delivered"] & flag)]
@@ -676,6 +690,24 @@ def deliver_pending(account_id):
         messages.append(f"Sent {count} new {'role' if count == 1 else 'roles'} via {name}.")
 
     clear_delivered_roles(account_id)
+    if not had_pending and enabled and results:
+        with database.connect() as conn:
+            schedule = get_schedule(account_id, conn)
+        if schedule and schedule["enabled"]:
+            channels = selected_channels(schedule)
+            if channels:
+                subject, body = manual_scan_report_text(results, [])
+                configs = recipient_config(schedule, account_id)
+                for channel in channels:
+                    name = CHANNEL_NAMES[channel]
+                    try:
+                        send_channel_message(channel, configs[channel], subject, body)
+                    except DeliveryError as exc:
+                        failed = True
+                        messages.append(f"{name}: {exc}")
+                    else:
+                        messages.append(f"No new roles found. Summary sent via {name}.")
+
     if failed:
         messages.append("Delivery will be retried after the next scheduled scan.")
         logger.warning("Automatic alert delivery failed for local account %s", account_id)
@@ -700,9 +732,20 @@ async def run_due_alert(app, scan):
             details={"nəticə": str(exc.detail)},
         )
         return
+    except Exception as exc:
+        logger.exception("Automatic alert scan crashed account_id=%s", account_id)
+        detail = f"Scheduled scan failed unexpectedly: {exc}"
+        await run_in_threadpool(set_run_status, account_id, detail)
+        await run_in_threadpool(
+            database.record_activity, account_id, "Planlı skan və bildiriş", "failure",
+            details={"nəticə": detail},
+        )
+        return
 
     try:
-        message, delivery_failed = await run_in_threadpool(deliver_pending, account_id)
+        message, delivery_failed = await run_in_threadpool(
+            deliver_pending, account_id, result.get("results"),
+        )
         if any("error" in company for company in result["results"]):
             message += " Some career pages failed to scan."
         if result.get("cancelled"):
@@ -725,6 +768,10 @@ async def run_due_alert(app, scan):
 
 
 async def alert_scheduler(app, scan, stop):
+    try:
+        await run_in_threadpool(recover_interrupted_runs)
+    except Exception:
+        logger.exception("Failed to recover interrupted automatic alert runs")
     while not stop.is_set():
         try:
             await run_due_alert(app, scan)

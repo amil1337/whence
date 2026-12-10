@@ -194,7 +194,8 @@ class UsageAndQuotaTests(unittest.TestCase):
                 time.sleep(0.04)
             self.assertIsNotNone(settings["last_run_at"])
             self.assertGreaterEqual(self.scanner.call_count, 4)
-            send_telegram.assert_not_called()  # role already found during manual scan
+            send_telegram.assert_called_once()
+            self.assertIn("0 new roles", send_telegram.call_args.args[2])
 
         usage = self.client.get("/api/usage").json()
         self.assertEqual(usage["daily_scans_used"], 3)
