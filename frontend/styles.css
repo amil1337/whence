@@ -1836,7 +1836,7 @@ button.button--quiet {
 .guide-channel-list { display: grid; gap: .55rem; }
 .guide-channel-card {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: .65rem;
   padding: .7rem .8rem;
   border: 1px solid var(--dashboard-line);
