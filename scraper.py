@@ -1594,10 +1594,11 @@ def extract_internships(
     fields = normalize_target_fields(target_fields)
     has_custom_fields = any(field not in ROLE_CATEGORY_IDS for field in fields)
     allowed_fields = set(fields) if fields and not has_custom_fields else set()
-    verified = [Internship.model_validate(item) for item in candidates.get("verified_roles", [])]
-    if verified and not (candidates["links"] or candidates.get("cards")):
+    raw_verified = [Internship.model_validate(item) for item in candidates.get("verified_roles", [])]
+    verified = [] if has_custom_fields else list(raw_verified)
+    if not has_custom_fields and verified and not (candidates["links"] or candidates.get("cards")):
         return [role for role in verified if not allowed_fields or role.category in allowed_fields]
-    if not (candidates.get("links") or candidates.get("cards") or candidates.get("matching_text")):
+    if not (candidates.get("links") or candidates.get("cards") or candidates.get("matching_text") or (has_custom_fields and raw_verified)):
         if progress:
             progress("No matching job content to send to Gemini.")
         return [role for role in verified if not allowed_fields or role.category in allowed_fields]
@@ -1613,6 +1614,14 @@ def extract_internships(
         "extra_keywords": extra_keywords,
         **{key: value for key, value in candidates.items() if key != "verified_roles"},
     }
+    if has_custom_fields and raw_verified:
+        existing_urls = {link["url"] for link in payload.get("links", [])}
+        extra_links = [
+            {"text": role.title, "url": role.url, "context": role.location}
+            for role in raw_verified if role.url not in existing_urls
+        ]
+        if extra_links:
+            payload["links"] = [*payload.get("links", []), *extra_links]
     if fields:
         payload["target_fields"] = fields
 
@@ -1675,6 +1684,7 @@ def extract_internships(
     parsed = InternshipResults.model_validate_json(response.text)
     allowed_urls = {link["url"] for link in candidates["links"]}
     allowed_urls.update(card["url"] for card in candidates.get("cards", []) if card["url"])
+    allowed_urls.update(role.url for role in raw_verified if role.url)
     direct_keys = {(item.url, item.title.casefold(), item.location_key): item for item in verified}
     direct_titles = {}
     for role in verified:

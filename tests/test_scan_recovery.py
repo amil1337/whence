@@ -710,6 +710,28 @@ class ScanPerformanceOptimizationTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(sent_contents["target_fields"], ["software", "ai_data"])
             self.assertEqual([(r.title, r.category) for r in filtered], [("Devpos Intern", "software")])
 
+            # Custom target_fields must NOT leak unfiltered locally-verified roles.
+            custom_candidates = {
+                "links": [],
+                "cards": [],
+                "matching_text": "",
+                "verified_roles": [
+                    {"title": "Software Engineering Intern", "url": "https://example.com/jobs/swe", "location": "Remote", "category": "software"},
+                    {"title": "Cybersecurity Intern", "url": "https://example.com/jobs/sec", "location": "Remote", "category": "software"},
+                ],
+            }
+            with patch.object(scraper.genai, "Client") as gemini:
+                model = gemini.return_value.__enter__.return_value.models
+                model.generate_content.return_value = SimpleNamespace(text=json.dumps({
+                    "internships": [
+                        {"title": "Cybersecurity Intern", "url": "https://example.com/jobs/sec", "location": "Remote", "category": "software"},
+                    ]
+                }))
+                custom_filtered = scraper.extract_internships(
+                    custom_candidates, "https://example.com/careers", "test-key", target_fields=["Cybersecurity"]
+                )
+            self.assertEqual([r.title for r in custom_filtered], ["Cybersecurity Intern"])
+
             # Verify scan-all forwards account target_fields to scan_career_page and persists category.
             self.assertEqual(client.post("/api/companies", json={
                 "name": "ExampleCo", "url": "https://example.com/careers",
