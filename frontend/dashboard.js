@@ -1879,7 +1879,7 @@ confirmationForm.addEventListener("submit", async (event) => {
     setButtonLoading(confirmButton, false);
     confirmButton.disabled = cancelButton.disabled = false;
     closeConfirmation();
-    if (companiesModal.open) byId("close-companies-modal").focus({ preventScroll: true });
+    if (companiesModal.open) companiesModal.focus({ preventScroll: true });
     else section.querySelector("h2").focus({ preventScroll: true });
   }
 });
@@ -2449,7 +2449,7 @@ byId("open-delete-account").addEventListener("click", () => {
 });
 byId("cancel-delete-account").addEventListener("click", () => {
   showAccountDeletion(false);
-  byId("open-delete-account").focus();
+  settingsDialog.focus({ preventScroll: true });
 });
 byId("profile-settings-cancel").addEventListener("click", () => settingsDialog.close());
 settingsDialog.addEventListener("cancel", (event) => {

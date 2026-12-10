@@ -264,17 +264,12 @@ stepBack.addEventListener("click", () => {
   if (pending) return;
   signupStep = Math.max(1, signupStep - 1);
   updateMode();
-  const focusTarget = signupStep === 2
-    ? targetFieldsGroup.querySelector("button")
-    : form.querySelector("input:not(:disabled)");
-  focusTarget?.focus({ preventScroll: true });
 });
 
 changeEmailBtn.addEventListener("click", () => {
   if (pending) return;
   signupStep = 1;
   updateMode();
-  emailInput.focus({ preventScroll: true });
 });
 
 resendCodeBtn.addEventListener("click", async () => {
@@ -289,7 +284,6 @@ resendCodeBtn.addEventListener("click", async () => {
     startResendCooldown(result?.cooldown_seconds || 30);
     updateMode(true);
     setStatus("A new 6-digit code was sent to your email.", "success");
-    verifyCodeInput.focus({ preventScroll: true });
   } catch (error) {
     pending = false;
     updateMode(true);
@@ -312,7 +306,6 @@ form.addEventListener("submit", async (event) => {
     if (!form.reportValidity()) return;
     signupStep = 2;
     updateMode();
-    targetFieldsGroup.querySelector("button")?.focus({ preventScroll: true });
     return;
   }
 
@@ -320,7 +313,6 @@ form.addEventListener("submit", async (event) => {
     if (codeSentForEmail && codeSentForEmail === normalizedEmail() && resendRemaining > 0) {
       signupStep = 3;
       updateMode();
-      verifyCodeInput.focus({ preventScroll: true });
       return;
     }
     pending = true;
@@ -335,7 +327,6 @@ form.addEventListener("submit", async (event) => {
       startResendCooldown(result?.cooldown_seconds || 30);
       updateMode(true);
       setStatus(result?.message || "We sent a 6-digit verification code to your email.", "success");
-      verifyCodeInput.focus({ preventScroll: true });
     } catch (error) {
       pending = false;
       updateMode(true);
@@ -372,7 +363,6 @@ form.addEventListener("submit", async (event) => {
       window.history.replaceState(null, "", "/auth.html#sign-in");
       updateMode(true);
       setStatus(result?.message || "Your password has been updated. Sign in with your new password.", "success");
-      emailInput.focus({ preventScroll: true });
       return;
     }
     if (mode === "sign-up") {
@@ -396,9 +386,6 @@ form.addEventListener("submit", async (event) => {
     pending = false;
     updateMode(true);
     setStatus(error.message, "error");
-    if (mode === "sign-up" && signupStep === 3) {
-      verifyCodeInput.focus({ preventScroll: true });
-    }
   }
 });
 
@@ -412,7 +399,6 @@ window.addEventListener("hashchange", () => {
     window.history.replaceState(null, "", "/auth.html" + (window.location.hash || "#sign-in"));
   }
   updateMode();
-  form.querySelector("input:not(:disabled)")?.focus({ preventScroll: true });
 });
 
 updateMode();
