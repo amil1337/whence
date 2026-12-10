@@ -2289,9 +2289,6 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 }
 
 .roles-modal-row-title {
-  display: inline-flex;
-  align-items: center;
-  gap: .28rem;
   max-inline-size: 100%;
   color: var(--color-ink);
   font-size: .88rem;
@@ -2303,12 +2300,6 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 
 .roles-modal-row-title:hover { text-decoration: underline; }
 .roles-modal-row-title:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: .2rem; }
-
-.roles-modal-row-external {
-  flex: none;
-  font-size: .85rem;
-  color: var(--dashboard-muted);
-}
 
 .roles-modal-row .role-unread {
   flex: none;

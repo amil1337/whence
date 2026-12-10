@@ -1193,10 +1193,7 @@ function renderModalRoleRow(role) {
   const link = safeLink(role.url, role.title);
   link.className = "roles-modal-row-title";
   link.title = role.title;
-  if (link instanceof HTMLAnchorElement) {
-    bindRoleReadOnOpen(link, role);
-    link.append(icon("external", "roles-modal-row-external"));
-  }
+  if (link instanceof HTMLAnchorElement) bindRoleReadOnOpen(link, role);
   heading.append(link);
   if (role.is_new) heading.append(node("span", "New", "role-unread"));
 
