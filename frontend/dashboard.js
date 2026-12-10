@@ -1531,12 +1531,9 @@ function openEditor(mode, company = null) {
   closeConfirmation();
   const catalog = mode === "catalog";
   const editing = mode === "edit";
-  editor = { mode, company, trigger: document.activeElement };
-  if (catalog) {
-    editor.catalogSelection = new Map();
-    companyCatalogOptions.replaceChildren();
-    companyCatalogOptions.scrollTop = 0;
-  }
+  editor = { mode, company, trigger: document.activeElement, catalogSelection: new Map(), catalogLoaded: false };
+  companyCatalogOptions.replaceChildren();
+  companyCatalogOptions.scrollTop = 0;
   companyForm.reset();
   if (editing && company) {
     companyForm.elements.name.value = company.name || "";
@@ -1550,7 +1547,10 @@ function openEditor(mode, company = null) {
   companyEditor.showModal();
   const input = catalog ? companyCatalogOptions : companyForm.elements.name;
   input.focus();
-  if (catalog) loadCompanyCatalog(editor);
+  if (catalog) {
+    editor.catalogLoaded = true;
+    loadCompanyCatalog(editor);
+  }
 }
 
 async function loadCompanyCatalog(currentEditor) {
@@ -1630,14 +1630,14 @@ function updateEditorMode(mode) {
   byId("company-catalog-field").hidden = !catalog;
   byId("delete-company-from-editor").hidden = !editing;
   if (catalog) byId("save-company").disabled = true;
-  byId("company-editor-modes").hidden = editing || catalog;
+  byId("company-editor-modes").hidden = editing;
   byId("company-mode-single").setAttribute("aria-pressed", String(single));
   byId("company-mode-bulk").setAttribute("aria-pressed", String(bulk));
+  byId("company-mode-catalog").setAttribute("aria-pressed", String(catalog));
   companyForm.elements.name.disabled = companyForm.elements.url.disabled = !showFields;
   companyForm.elements.keywords.disabled = !showFields;
   companyForm.elements.lines.disabled = !bulk;
-  byId("company-editor-title").textContent = catalog ? "Choose from database"
-    : editing ? "Edit company" : "Add company";
+  byId("company-editor-title").textContent = editing ? "Edit company" : "Add company";
   byId("save-company").textContent = editing ? "Save changes" : "Add";
   setFeedback("company-form-status", "");
 }
@@ -1655,6 +1655,11 @@ function closeEditor() {
 function chooseCompanyMode(mode) {
   if (state.busy || !editor || editor.mode === "edit" || editor.mode === mode) return;
   updateEditorMode(mode);
+  updateActions();
+  if (mode === "catalog" && !editor.catalogLoaded) {
+    editor.catalogLoaded = true;
+    loadCompanyCatalog(editor);
+  }
 }
 
 async function saveCatalogCompanies(companies) {
@@ -2195,6 +2200,7 @@ byId("add-company").addEventListener("click", () => openEditor("single"));
 byId("choose-company").addEventListener("click", () => openEditor("catalog"));
 byId("company-mode-single").addEventListener("click", () => chooseCompanyMode("single"));
 byId("company-mode-bulk").addEventListener("click", () => chooseCompanyMode("bulk"));
+byId("company-mode-catalog").addEventListener("click", () => chooseCompanyMode("catalog"));
 byId("delete-company-from-editor").addEventListener("click", () => {
   if (!editor?.company || state.busy || state.scanning) return;
   const targetCompany = editor.company;

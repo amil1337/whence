@@ -945,6 +945,10 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
   transform: translateX(100%);
 }
 
+.segmented-control:has(> button:nth-child(3)[aria-pressed="true"])::before {
+  transform: translateX(200%);
+}
+
 .dashboard-page .segmented-control > button {
   min-block-size: 1.75rem;
   padding-inline: .3rem;
@@ -2169,7 +2173,7 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 }
 
 .dashboard-editor {
-  inline-size: min(34rem, calc(100vw - 2rem));
+  inline-size: min(36.5rem, calc(100vw - 2rem));
   block-size: min(34rem, calc(100dvh - 2rem));
 }
 
@@ -2345,16 +2349,22 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .6rem;
+  gap: .65rem .75rem;
+}
+
+.dashboard-editor-heading h2 {
+  line-height: 1.2;
 }
 
 .company-editor-modes {
-  --segment-width: 6.25rem;
+  --segment-width: 7rem;
+  grid-template-columns: repeat(3, var(--segment-width));
 }
 
 .dashboard-page .company-editor-modes > button {
   min-block-size: 2rem;
-  font-size: .85rem;
+  font-size: .82rem;
+  white-space: nowrap;
 }
 
 .dashboard-editor form,
@@ -3303,9 +3313,9 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 
 @media (max-width: 36rem) {
   .dashboard-dialog { padding: 1.15rem; }
-  .dashboard-editor-heading { gap: .3rem; }
-  .dashboard-editor-heading h2 { font-size: 1rem; }
-  .company-editor-modes { --segment-width: 4rem; }
+  .dashboard-editor-heading { gap: .5rem; }
+  .dashboard-editor-heading h2 { font-size: 1.1rem; }
+  .company-editor-modes { --segment-width: 5.8rem; }
   .dashboard-page .company-editor-modes > button { font-size: .74rem; }
 }
 
