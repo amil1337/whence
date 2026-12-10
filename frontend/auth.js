@@ -225,6 +225,7 @@ function updateMode(keepStatus = false) {
   }
 
   submit.textContent = pending ? "Please wait…" : meta.submitLabel;
+  submit.classList.toggle("is-loading", pending);
   submit.disabled = pending || (resetting && !hasResetToken);
   if (!keepStatus) {
     if (resetting && !hasResetToken) {

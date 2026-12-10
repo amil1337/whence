@@ -210,6 +210,24 @@ button.button--quiet {
   white-space: nowrap;
 }
 
+.button.is-loading {
+  gap: .45rem;
+}
+
+.button.is-loading::before {
+  inline-size: .85rem;
+  block-size: .85rem;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: button-spin .75s linear infinite;
+  content: "";
+}
+
+@keyframes button-spin {
+  to { transform: rotate(360deg); }
+}
+
 .button--primary {
   padding-inline: 1.4rem;
   background: var(--color-ink);

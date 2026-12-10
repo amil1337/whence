@@ -1832,14 +1832,38 @@ confirmDialog.addEventListener("click", (event) => {
       event.clientY < rect.top || event.clientY >= rect.bottom) closeConfirmation(true);
 });
 
-confirmationForm.addEventListener("submit", (event) => {
+function setButtonLoading(button, loading, loadingLabel) {
+  if (!button) return;
+  if (loading) {
+    if (!button.dataset.idleLabel) button.dataset.idleLabel = button.textContent;
+    button.classList.add("is-loading");
+    if (loadingLabel) button.textContent = loadingLabel;
+  } else {
+    button.classList.remove("is-loading");
+    if (button.dataset.idleLabel !== undefined) {
+      button.textContent = button.dataset.idleLabel;
+      delete button.dataset.idleLabel;
+    }
+  }
+}
+
+confirmationForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!confirmation || state.busy || state.scanning) return;
   const { section, work } = confirmation;
-  closeConfirmation();
-  if (companiesModal.open) byId("close-companies-modal").focus({ preventScroll: true });
-  else section.querySelector("h2").focus({ preventScroll: true });
-  void work();
+  const confirmButton = byId("confirm-action");
+  const cancelButton = byId("cancel-confirm");
+  confirmButton.disabled = cancelButton.disabled = true;
+  setButtonLoading(confirmButton, true, "Deleting…");
+  try {
+    await work();
+  } finally {
+    setButtonLoading(confirmButton, false);
+    confirmButton.disabled = cancelButton.disabled = false;
+    closeConfirmation();
+    if (companiesModal.open) byId("close-companies-modal").focus({ preventScroll: true });
+    else section.querySelector("h2").focus({ preventScroll: true });
+  }
 });
 byId("cancel-confirm").addEventListener("click", () => closeConfirmation(true));
 
@@ -2282,13 +2306,16 @@ cancelScanButton.addEventListener("click", async () => {
   }
 });
 byId("sign-out").addEventListener("click", async () => {
-  byId("sign-out").disabled = true;
+  const button = byId("sign-out");
+  button.disabled = true;
+  button.classList.add("is-loading");
   try {
     await api("/api/auth/logout", { method: "POST" });
     clearCachedProfile();
     window.location.replace("/auth.html#sign-in");
   } catch (error) {
-    byId("sign-out").disabled = false;
+    button.disabled = false;
+    button.classList.remove("is-loading");
     showScanFeedback(error.message);
   }
 });
@@ -2428,6 +2455,8 @@ profileForm.addEventListener("submit", async (event) => {
     return;
   }
   setProfileSaving(true);
+  const saveBtn = profileForm.querySelector('[type="submit"]');
+  setButtonLoading(saveBtn, true, "Saving…");
   setFeedback("profile-settings-feedback", "");
   try {
     const account = await api("/api/auth/account", { method: "PATCH", data });
@@ -2443,6 +2472,7 @@ profileForm.addEventListener("submit", async (event) => {
   } catch (error) {
     setFeedback("profile-settings-feedback", error.message);
   } finally {
+    setButtonLoading(saveBtn, false);
     setProfileSaving(false);
   }
 });
@@ -2452,13 +2482,16 @@ deleteAccountForm.addEventListener("submit", async (event) => {
   if (savingProfile) return;
   const data = { password: deleteAccountForm.elements.password.value };
   deleteAccountForm.reset();
+  const deleteBtn = deleteAccountForm.querySelector('[type="submit"]');
   setProfileSaving(true);
+  setButtonLoading(deleteBtn, true, "Deleting…");
   setFeedback("profile-settings-feedback", "");
   try {
     await api("/api/auth/account", { method: "DELETE", data });
     clearCachedProfile();
     window.location.replace("/auth.html#sign-in");
   } catch (error) {
+    setButtonLoading(deleteBtn, false);
     setProfileSaving(false);
     setFeedback("profile-settings-feedback", error.message);
     deleteAccountForm.elements.password.focus();
@@ -2598,6 +2631,8 @@ function readAlertForm() {
 async function saveAlertSettings(data, { keepDraft = false } = {}) {
   if (!alertSettings || savingAlerts || testingAlerts) return;
   savingAlerts = true;
+  const saveButton = byId("save-alerts");
+  setButtonLoading(saveButton, true, "Saving…");
   updateAlertControls();
   try {
     const settings = await api("/api/alerts", { method: "PUT", data });
@@ -2616,6 +2651,7 @@ async function saveAlertSettings(data, { keepDraft = false } = {}) {
       tone: "error",
     });
   } finally {
+    setButtonLoading(saveButton, false);
     savingAlerts = false;
     updateAlertControls();
   }
@@ -2714,6 +2750,8 @@ byId("test-alert").addEventListener("click", async () => {
   const { channels, telegram_username, email_recipient } = readAlertForm();
   if (!channels.length) return;
   testingAlerts = true;
+  const testButton = byId("test-alert");
+  setButtonLoading(testButton, true, "Sending…");
   updateAlertControls();
   try {
     const { results } = await api("/api/alerts/test", {
@@ -2738,6 +2776,7 @@ byId("test-alert").addEventListener("click", async () => {
       tone: "error",
     });
   } finally {
+    setButtonLoading(testButton, false);
     testingAlerts = false;
     updateAlertControls();
   }
