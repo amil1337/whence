@@ -1061,11 +1061,6 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
     linear-gradient(120deg, #ffe4d8, #f5cdd8 90%);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .role-list .role-card { transition: filter 150ms ease; }
-  .role-list:has(.role-card:hover) .role-card:not(:hover) { filter: blur(2px); }
-}
-
 .role-card-top,
 .role-card-bottom {
   display: flex;
@@ -2252,11 +2247,12 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: .45rem;
   margin: 0;
-  padding: .6rem;
+  padding: 0;
   list-style: none;
+  background: #fff;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -2266,23 +2262,21 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 
 .roles-modal-row {
   display: grid;
-  gap: .38rem;
-  padding: .72rem .85rem;
-  border: 1px solid var(--dashboard-line);
-  border-radius: .8rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem 1rem;
+  padding: .78rem .95rem;
+  border-block-end: 1px solid var(--dashboard-line);
   background: #fff;
+  transition: background-color 140ms ease;
 }
 
-.roles-modal-row-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: .7rem;
-}
+.roles-modal-row:last-child { border-block-end: 0; }
+.roles-modal-row:hover { background: var(--workspace-accent-wash); }
 
 .roles-modal-row-copy {
   display: grid;
-  gap: .15rem;
+  gap: .22rem;
   min-inline-size: 0;
 }
 
@@ -2291,48 +2285,68 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
   flex-wrap: wrap;
   align-items: center;
   gap: .4rem;
+  min-inline-size: 0;
 }
 
 .roles-modal-row-title {
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  max-inline-size: 100%;
   color: var(--color-ink);
-  font-size: .9rem;
-  font-weight: 700;
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.35;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
 .roles-modal-row-title:hover { text-decoration: underline; }
+.roles-modal-row-title:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: .2rem; }
+
+.roles-modal-row-external {
+  flex: none;
+  font-size: .85rem;
+  color: var(--dashboard-muted);
+}
+
+.roles-modal-row .role-unread {
+  flex: none;
+  color: var(--workspace-accent);
+  font-size: .71rem;
+  font-weight: 700;
+}
 
 .roles-modal-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .18rem .4rem;
   margin: 0;
   color: var(--dashboard-muted);
   font-size: .76rem;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
-#roles-modal[open] {
-  inline-size: min(58rem, calc(100vw - 2rem));
-  block-size: min(44rem, calc(100dvh - 2rem));
+.roles-modal-row-company {
+  color: var(--color-ink);
+  font-weight: 500;
 }
 
-#roles-modal-list {
-  --role-height: 11.45rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
-  grid-auto-rows: var(--role-height);
-  gap: .75rem;
-  padding: .75rem;
+.roles-modal-row-sep {
+  color: var(--dashboard-line-strong, var(--dashboard-line));
+  user-select: none;
 }
 
-.roles-modal-card-slot {
-  min-inline-size: 0;
-  block-size: var(--role-height);
+.roles-modal-row-meta .dashboard-deadline-urgent {
+  color: #9c343c;
+  font-weight: 600;
+}
+
+.roles-modal-row-actions {
   display: flex;
-}
-
-.roles-modal-card-slot .role-card {
-  inline-size: 100%;
-  block-size: var(--role-height);
-  min-block-size: var(--role-height);
+  flex: none;
+  align-items: center;
 }
 
 .dashboard-editor-heading {
@@ -3426,6 +3440,8 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
   .dashboard-alert-options,
   .alert-recipients { grid-template-columns: minmax(0, 1fr); }
   .roles-modal-search { max-inline-size: none; }
+  .roles-modal-row { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .roles-modal-row-actions { justify-content: flex-start; }
   .activity-feed-item { grid-template-columns: auto minmax(0, 1fr); }
   .activity-feed-aside { grid-column: 2; }
   .companies-table-header { grid-template-columns: 1.15rem minmax(0, 1fr); }

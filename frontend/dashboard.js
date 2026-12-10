@@ -1183,11 +1183,51 @@ function renderRolesModal({ instantIndicator = false } = {}) {
 
   empty.hidden = true;
   list.hidden = false;
-  list.replaceChildren(...roles.map((role) => {
-    const slot = node("li", "", "roles-modal-card-slot");
-    slot.append(renderRole(role));
-    return slot;
-  }));
+  list.replaceChildren(...roles.map(renderModalRoleRow));
+}
+
+function renderModalRoleRow(role) {
+  const row = node("li", "", "roles-modal-row");
+  const copy = node("div", "", "roles-modal-row-copy");
+  const heading = node("div", "", "roles-modal-row-heading");
+  const link = safeLink(role.url, role.title);
+  link.className = "roles-modal-row-title";
+  link.title = role.title;
+  if (link instanceof HTMLAnchorElement) {
+    bindRoleReadOnOpen(link, role);
+    link.append(icon("external", "roles-modal-row-external"));
+  }
+  heading.append(link);
+  if (role.is_new) heading.append(node("span", "New", "role-unread"));
+
+  const meta = node("p", "", "roles-modal-row-meta");
+  const company = node("span", role.company_name, "roles-modal-row-company");
+  const rawLocation = (role.location || "").trim();
+  const location = !missingLocations.has(rawLocation.toLowerCase()) ? rawLocation : "Location not found";
+  const deadline = deadlineLabel(role.deadline_info);
+  if (!deadline.title) deadline.title = deadline.textContent;
+  const parts = [company, node("span", location), deadline];
+  const found = timestamp(role.found_at);
+  if (found) {
+    const foundTime = dateTime(found, "Found " + shortDateFormat.format(found));
+    foundTime.title = dateFormat.format(found);
+    parts.push(foundTime);
+  }
+  parts.forEach((part, index) => {
+    if (index > 0) {
+      const sep = node("span", "·", "roles-modal-row-sep");
+      sep.setAttribute("aria-hidden", "true");
+      meta.append(sep);
+    }
+    meta.append(part);
+  });
+  copy.append(heading, meta);
+
+  const actions = node("div", "", "roles-modal-row-actions");
+  actions.append(buildStatusSelect(role, "pipeline-status-select"));
+
+  row.append(copy, actions);
+  return row;
 }
 
 const activityActionMap = {
