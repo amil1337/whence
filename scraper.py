@@ -787,13 +787,30 @@ async def _fetch_page_in_browser(browser, url, report, cancelled, apply_intern_f
                             reversible = False
                     await page.keyboard.press("Escape")
                     current = await page.evaluate(READ_VISIBLE_CONTENT)
+                    has_same_listings = (
+                        current["cards"] == initial["cards"]
+                        and current["links"] == initial["links"]
+                        and (bool(initial["cards"] or initial["links"]) or current["text"] == initial["text"])
+                    )
                     restored = (reversible and page.url == original_url
-                                and current["cards"] == initial["cards"]
-                                and current["links"] == initial["links"]
-                                and current["text"] == initial["text"]
+                                and has_same_listings
                                 and await page.evaluate(FILTER_SELECTIONS) == initial_filters)
                 except PlaywrightError:
                     restored = False
+                if not restored and page.url != original_url:
+                    try:
+                        await page.go_back(wait_until="domcontentloaded", timeout=10_000)
+                        await page.wait_for_timeout(400)
+                        current = await page.evaluate(READ_VISIBLE_CONTENT)
+                        check_access_denied(current)
+                        if (
+                            not is_results_error_page(current)
+                            and has_readable_content(current)
+                            and await page.evaluate(FILTER_SELECTIONS) == initial_filters
+                        ):
+                            restored = True
+                    except (PlaywrightError, ScanError):
+                        restored = False
                 if not restored:
                     report("Could not verify the original list. Reopening the saved career page.")
                     try:
@@ -805,8 +822,22 @@ async def _fetch_page_in_browser(browser, url, report, cancelled, apply_intern_f
                         if await page.evaluate(FILTER_SELECTIONS) != initial_filters:
                             raise ScanError("The original filter selections could not be confirmed.")
                     except (PlaywrightError, ScanError) as exc:
-                        partial = dict(initial, pages=1, load_more=0, coverage_status="partial",
-                                       coverage_note=f"Only the original page was read. Could not restore results: {exc}")
+                        recovered = False
+                        try:
+                            await page.go_back(wait_until="domcontentloaded", timeout=10_000)
+                            await page.wait_for_timeout(400)
+                            current = await page.evaluate(READ_VISIBLE_CONTENT)
+                            check_access_denied(current)
+                            recovered = (
+                                not is_results_error_page(current)
+                                and has_readable_content(current)
+                                and await page.evaluate(FILTER_SELECTIONS) == initial_filters
+                            )
+                        except (PlaywrightError, ScanError):
+                            recovered = False
+                        if not recovered:
+                            partial = dict(initial, pages=1, load_more=0, coverage_status="partial",
+                                           coverage_note=f"Only the original page was read. Could not restore results: {exc}")
             if not applied:
                 report("Processing jobs from the original list.")
             result = partial or await scroll_and_extract(page, report, cancelled)
@@ -1101,23 +1132,43 @@ async def scroll_and_extract(page, progress=None, cancelled=None):
                 if not load_more_stalled and await more.count() == 1 and await more.is_visible() and await more.is_enabled():
                     if progress:
                         progress("Loading additional jobs with the Show more button.")
+                    activated = False
                     try:
+                        try:
+                            await more.scroll_into_view_if_needed(timeout=2_500)
+                        except PlaywrightError:
+                            pass
                         if not use_keyboard_for_load:
                             try:
-                                await more.click(timeout=2_500)
+                                await more.click(timeout=5_000)
+                                activated = True
                             except PlaywrightTimeout:
-                                # A fixed footer can cover this button throughout the scan.
+                                # A fixed footer or overlay can cover this button throughout the scan.
                                 use_keyboard_for_load = True
-                        if use_keyboard_for_load:
-                            await more.focus(timeout=2_500)
-                            await more.press("Enter", timeout=2_500)
+                        if use_keyboard_for_load and not activated:
+                            await more.evaluate("el => el.click()")
+                            activated = True
+                    except PlaywrightError:
+                        try:
+                            still_ready = (
+                                await more.count() == 1
+                                and await more.is_visible()
+                                and await more.is_enabled()
+                            )
+                        except PlaywrightError:
+                            still_ready = False
+                        if not still_ready:
+                            continue
+                        try:
+                            await more.evaluate("el => el.click()")
+                            activated = True
+                        except PlaywrightError:
+                            load_more_stalled = True
+                            coverage_status = "partial"
+                            coverage_note = "A load-more control was found but could not be activated."
+                    if activated:
                         load_more_count += 1
                         before_load = collected_count
-                    except PlaywrightError:
-                        load_more_stalled = True
-                        coverage_status = "partial"
-                        coverage_note = "A load-more control was found but could not be activated."
-                    else:
                         continue
                 if await more.count() > 1:
                     coverage_status = "partial"

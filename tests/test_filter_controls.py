@@ -124,6 +124,29 @@ class FilterControlTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["coverage_status"], "exhausted")
         self.assertEqual([link["url"] for link in candidate_content(result)["links"]], ["https://example.com/jobs/intern"])
 
+    async def test_load_more_falls_back_to_dom_click_when_covered_and_unfocusable(self):
+        await self.page.set_content("""
+            <main>
+                <div id="jobs">
+                    <h3><a href="https://example.com/jobs/first">Full-time engineer</a></h3>
+                </div>
+                <div role="button" id="more" onclick="loadMore()">Load more</div>
+                <div style="position:fixed;inset:0;z-index:999;"></div>
+            </main>
+            <script>
+                function loadMore() {
+                    const jobs = document.getElementById('jobs');
+                    jobs.insertAdjacentHTML('beforeend',
+                        '<h3><a href="https://example.com/jobs/intern">Engineering Intern</a></h3>');
+                    document.getElementById('more').remove();
+                }
+            </script>
+        """)
+        result = await scroll_and_extract(self.page)
+        self.assertEqual(result["load_more"], 1)
+        self.assertEqual(result["coverage_status"], "exhausted")
+        self.assertEqual([link["url"] for link in candidate_content(result)["links"]], ["https://example.com/jobs/intern"])
+
     def test_link_budget_keeps_matches_from_late_pages(self):
         page = {
             "links": [
