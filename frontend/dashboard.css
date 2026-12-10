@@ -2409,8 +2409,28 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 
 .dashboard-editor .dashboard-inline-actions { margin-block-start: auto; padding-block-start: 1rem; justify-content: flex-end; }
 
-#company-form:has(:is(#company-fields, #bulk-field, #company-catalog-field):not([hidden])) > .dashboard-inline-actions {
-  margin-block-start: 0;
+#company-editor[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#company-editor #company-form {
+  flex: 1 1 0;
+  min-block-size: 0;
+}
+
+#company-editor #company-catalog-field {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+#company-editor #company-form > .dashboard-inline-actions {
+  flex: none;
+  margin-block-start: auto;
+  padding-block-start: .75rem;
 }
 
 .catalog-skeleton-row {
@@ -2457,9 +2477,10 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
 
 #company-catalog-options {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   gap: 0;
-  block-size: 17rem;
+  min-block-size: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
