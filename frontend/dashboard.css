@@ -2188,6 +2188,10 @@ body.dashboard-page:has(dialog.dashboard-dialog[open]) {
   -webkit-backdrop-filter: blur(6px);
 }
 
+.dashboard-dialog:focus {
+  outline: none;
+}
+
 .dashboard-dialog h2 {
   margin: 0;
   font-size: 1.4rem;

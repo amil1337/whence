@@ -926,6 +926,16 @@ function renderCompaniesModal() {
   updateActions();
 }
 
+function showModalWithoutAutofocus(dialog) {
+  if (!dialog) return;
+  if (!dialog.hasAttribute("tabindex")) dialog.setAttribute("tabindex", "-1");
+  if (!dialog.hasAttribute("autofocus")) dialog.setAttribute("autofocus", "");
+  if (!dialog.open) dialog.showModal();
+  if (document.activeElement && document.activeElement !== dialog) {
+    dialog.focus({ preventScroll: true });
+  }
+}
+
 function openCompaniesModal() {
   closeConfirmation();
   companiesModalSearch.value = "";
@@ -934,8 +944,7 @@ function openCompaniesModal() {
   setFeedback("companies-modal-feedback", "");
   byId("manage-companies").setAttribute("aria-expanded", "true");
   renderCompaniesModal();
-  if (!companiesModal.open) companiesModal.showModal();
-  companiesModalSearch.focus();
+  showModalWithoutAutofocus(companiesModal);
 }
 
 function closeCompaniesModal(restoreFocus = false) {
@@ -1146,7 +1155,7 @@ function openRolesModal(filter = "all") {
   state.modalFilter = filter;
   rolesModalSearch.value = "";
   setFeedback("roles-modal-feedback", "");
-  if (!rolesModal.open) rolesModal.showModal();
+  showModalWithoutAutofocus(rolesModal);
   renderRolesModal({ instantIndicator: true });
 }
 
@@ -1542,9 +1551,7 @@ function openEditor(mode, company = null) {
   updateEditorMode(mode);
   updateActions();
   byId("add-company").setAttribute("aria-expanded", String(!company));
-  companyEditor.showModal();
-  const input = catalog ? companyCatalogOptions : companyForm.elements.name;
-  input.focus();
+  showModalWithoutAutofocus(companyEditor);
   if (catalog) {
     editor.catalogLoaded = true;
     loadCompanyCatalog(editor);
@@ -1820,8 +1827,7 @@ function confirmAction(sectionId, title, message, label, work, items = []) {
     list.replaceChildren();
     list.hidden = true;
   }
-  if (!confirmDialog.open) confirmDialog.showModal();
-  byId("cancel-confirm").focus();
+  showModalWithoutAutofocus(confirmDialog);
 }
 
 confirmDialog.addEventListener("cancel", (event) => {
@@ -2425,14 +2431,12 @@ settingsButton.addEventListener("click", () => {
   setSelectedTargetFields(profileAccount.target_fields);
   showAccountDeletion(false);
   profile.open = false;
-  profile.querySelector("summary").focus({ preventScroll: true });
-  settingsDialog.showModal();
-  profileForm.elements.first_name.focus();
+  showModalWithoutAutofocus(settingsDialog);
 });
 
 byId("open-delete-account").addEventListener("click", () => {
   showAccountDeletion(true);
-  deleteAccountForm.elements.password.focus();
+  settingsDialog.focus({ preventScroll: true });
 });
 byId("cancel-delete-account").addEventListener("click", () => {
   showAccountDeletion(false);

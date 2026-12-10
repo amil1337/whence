@@ -6,9 +6,9 @@
   <title>Dashboard · Whence</title>
   <link rel="icon" href="./assets/favicon.png" type="image/png" sizes="512x512">
   <link rel="stylesheet" href="./styles.css?v=tracker-4">
-  <link rel="stylesheet" href="./dashboard.css?v=workspace-123">
+  <link rel="stylesheet" href="./dashboard.css?v=workspace-124">
   <script src="./api.js" defer></script>
-  <script src="./dashboard.js?v=workspace-132" defer></script>
+  <script src="./dashboard.js?v=workspace-133" defer></script>
 </head>
 <body class="dashboard-page" data-dashboard-loading>
   <svg class="workspace-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -127,7 +127,7 @@
           <button class="button button--quiet dashboard-small-button" id="retry-dashboard" type="button" hidden>Retry</button>
         </div>
 
-        <dialog class="dashboard-dialog dashboard-editor" id="profile-settings" aria-labelledby="profile-settings-title">
+        <dialog class="dashboard-dialog dashboard-editor" id="profile-settings" aria-labelledby="profile-settings-title" tabindex="-1" autofocus>
           <h2 id="profile-settings-title">Settings</h2>
           <form id="profile-settings-form">
             <div class="dashboard-editor-fields">
@@ -166,7 +166,7 @@
           <p class="dashboard-feedback-text profile-settings-feedback" id="profile-settings-feedback" role="status"></p>
         </dialog>
 
-        <dialog class="dashboard-dialog dashboard-editor" id="company-editor" aria-labelledby="company-editor-title">
+        <dialog class="dashboard-dialog dashboard-editor" id="company-editor" aria-labelledby="company-editor-title" tabindex="-1" autofocus>
           <div class="dashboard-editor-heading">
             <h2 id="company-editor-title">Add company</h2>
             <div class="segmented-control company-editor-modes" id="company-editor-modes" role="group" aria-label="Company entry type">
@@ -199,7 +199,7 @@
           </form>
         </dialog>
 
-        <dialog class="dashboard-dialog dashboard-confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+        <dialog class="dashboard-dialog dashboard-confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message" tabindex="-1" autofocus>
           <form class="dashboard-confirm-form" id="dashboard-confirmation">
             <div class="dashboard-confirm-header">
               <span class="dashboard-confirm-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-trash"/></svg></span>
@@ -216,7 +216,7 @@
           </form>
         </dialog>
 
-        <dialog class="dashboard-dialog roles-modal companies-modal" id="companies-modal" aria-labelledby="companies-modal-title">
+        <dialog class="dashboard-dialog roles-modal companies-modal" id="companies-modal" aria-labelledby="companies-modal-title" tabindex="-1" autofocus>
           <div class="dashboard-editor-heading companies-modal-header">
             <div class="companies-modal-title-group">
               <h2 id="companies-modal-title">Manage companies</h2>
@@ -262,7 +262,7 @@
           </div>
         </dialog>
 
-        <dialog class="dashboard-dialog roles-modal" id="roles-modal" aria-labelledby="roles-modal-title">
+        <dialog class="dashboard-dialog roles-modal" id="roles-modal" aria-labelledby="roles-modal-title" tabindex="-1" autofocus>
           <div class="dashboard-editor-heading">
             <h2 id="roles-modal-title">All roles &amp; applications</h2>
             <button class="workspace-icon-button" type="button" id="close-roles-modal" aria-label="Close">
