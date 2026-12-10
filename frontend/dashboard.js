@@ -630,6 +630,8 @@ function renderRoles({ resetScroll = false } = {}) {
   for (const button of document.querySelectorAll("[data-role-filter]")) {
     button.setAttribute("aria-pressed", String(button.dataset.roleFilter === state.roleFilter));
   }
+  const roleFilterSelect = byId("role-filter-select");
+  if (roleFilterSelect && roleFilterSelect.value !== state.roleFilter) roleFilterSelect.value = state.roleFilter;
   syncFilterIndicator(document.querySelector(".dashboard-filters"));
 
   const position = resetScroll ? 0 : roleViewport.scrollLeft;
@@ -985,7 +987,7 @@ function updateActions() {
   byId("scan-all").title = scanAllTip;
   byId("open-roles-modal").disabled = !state.loaded;
   byId("open-applications-modal").disabled = !state.loaded;
-  for (const control of document.querySelectorAll("[data-role-filter], .pipeline-stage, [data-activity-filter], #calendar-previous, #calendar-month, #calendar-year, #calendar-next")) {
+  for (const control of document.querySelectorAll("[data-role-filter], #role-filter-select, .pipeline-stage, [data-activity-filter], #calendar-previous, #calendar-month, #calendar-year, #calendar-next")) {
     control.disabled = !state.loaded;
   }
   byId("mark-read").disabled = blocked || !state.roles.some((role) => role.is_new);
@@ -2079,6 +2081,11 @@ for (const button of document.querySelectorAll("[data-role-filter]")) {
     renderRoles({ resetScroll: true });
   });
 }
+
+byId("role-filter-select")?.addEventListener("change", (event) => {
+  state.roleFilter = event.target.value;
+  renderRoles({ resetScroll: true });
+});
 
 byId("open-roles-modal").addEventListener("click", () => openRolesModal("all"));
 byId("open-applications-modal").addEventListener("click", () => openRolesModal("all"));

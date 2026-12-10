@@ -6,9 +6,9 @@
   <title>Dashboard · Whence</title>
   <link rel="icon" href="./assets/favicon.png" type="image/png" sizes="512x512">
   <link rel="stylesheet" href="./styles.css?v=tracker-4">
-  <link rel="stylesheet" href="./dashboard.css?v=workspace-115">
+  <link rel="stylesheet" href="./dashboard.css?v=workspace-116">
   <script src="./api.js" defer></script>
-  <script src="./dashboard.js?v=workspace-123" defer></script>
+  <script src="./dashboard.js?v=workspace-124" defer></script>
 </head>
 <body class="dashboard-page" data-dashboard-loading>
   <svg class="workspace-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -314,6 +314,14 @@
                 <button type="button" class="activity-filter-pill" data-role-filter="offer" aria-pressed="false" disabled>Offer</button>
                 <button type="button" class="activity-filter-pill" data-role-filter="rejected" aria-pressed="false" disabled>Rejected</button>
               </div>
+              <select class="role-filter-select" id="role-filter-select" aria-label="Filter roles" disabled>
+                <option value="all">All roles</option>
+                <option value="unread">Unread</option>
+                <option value="applied">Applied</option>
+                <option value="interview">Interview</option>
+                <option value="offer">Offer</option>
+                <option value="rejected">Rejected</option>
+              </select>
               <div class="role-actions">
                 <button class="button button--quiet dashboard-small-button view-all-button" id="open-roles-modal" type="button" disabled>View all</button>
                 <button class="button button--quiet dashboard-small-button role-mark-read" id="mark-read" type="button" data-dashboard-action disabled>Mark all read</button>
