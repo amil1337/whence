@@ -1830,6 +1830,46 @@ button.button--quiet {
   background: #1f9d6c;
   content: "";
 }
+.guide-alerts-preview { display: grid; gap: .75rem; }
+.guide-channel-list { display: grid; gap: .55rem; }
+.guide-channel-card {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: .7rem .8rem;
+  border: 1px solid var(--dashboard-line);
+  border-radius: .85rem;
+  background: var(--workspace-surface);
+}
+.guide-channel-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.15rem;
+  block-size: 2.15rem;
+  border: 1px solid var(--dashboard-line);
+  border-radius: .65rem;
+  background: #fff;
+}
+.guide-channel-icon img { display: block; inline-size: 1.2rem; block-size: 1.2rem; object-fit: contain; }
+.guide-channel-copy { display: grid; gap: .2rem; min-inline-size: 0; flex: 1; }
+.guide-channel-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.guide-channel-top strong { font-size: .84rem; color: var(--color-ink); }
+.guide-channel-status {
+  padding: .12rem .48rem;
+  border-radius: 999px;
+  background: #e8f7f0;
+  color: #166a49;
+  font-size: .68rem;
+  font-weight: 700;
+}
+.guide-channel-msg {
+  margin: 0;
+  color: var(--dashboard-muted);
+  font-size: .75rem;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
 @container (max-width: 22rem) {
   .mock-form .dashboard-editor-heading { flex-direction: column; align-items: flex-start; }
   .guide-mock-modes { --segment-width: 4.8rem; }

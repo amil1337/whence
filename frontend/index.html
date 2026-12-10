@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Whence</title>
   <link rel="icon" href="./assets/favicon.png" type="image/png" sizes="512x512">
-  <link rel="stylesheet" href="./styles.css?v=landing-11">
+  <link rel="stylesheet" href="./styles.css?v=landing-12">
   <link rel="stylesheet" href="./dashboard.css?v=workspace-118">
   <script src="./navigation.js?v=session-1" defer></script>
 </head>
@@ -388,36 +388,40 @@
           </div>
           <div class="guide-example" hidden>
             <div class="dash-mock dashboard-page">
-              <div class="mock-roles-head"><strong class="mock-title">Found roles</strong><span class="guide-alert-chip">Auto alerts · Telegram on</span></div>
-              <div class="activity-filter-group mock-filters"><span class="activity-filter-pill">All roles</span><span class="activity-filter-pill">Unread</span><span class="activity-filter-pill">Applied</span></div>
-              <div class="mock-roles">
-                <div class="role-card" data-tone="3">
-              <div class="role-card-top">
-                <span class="role-company">Commencis</span>
-                <div class="role-card-controls"><span class="role-unread">New</span><span class="role-status-select" data-status="applied">Applied</span></div>
-              </div>
-              <h3><span>Cloud Sales Intern</span></h3>
-              <p class="role-card-location">Istanbul, Türkiye</p>
-              <time class="role-card-found">Found Dec 7</time>
-              <div class="role-card-bottom"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="ui-icon role-external" aria-hidden="true"><use href="#icon-external"/></svg><span>Due Dec 20</span></div>
-            </div>
-                <div class="role-card" data-tone="1">
-              <div class="role-card-top">
-                <span class="role-company">Commencis</span>
-                <div class="role-card-controls"><span class="role-status-select" data-status="interview">Interview</span></div>
-              </div>
-              <h3><span>Data Intern</span></h3>
-              <p class="role-card-location">Istanbul, Türkiye</p>
-              <time class="role-card-found">Found Dec 7</time>
-              <div class="role-card-bottom"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="ui-icon role-external" aria-hidden="true"><use href="#icon-external"/></svg><span>Due Dec 28</span></div>
-            </div>
+              <div class="dashboard-panel guide-alerts-preview">
+                <div class="mock-roles-head">
+                  <strong class="mock-title">Automatic alerts</strong>
+                  <span class="guide-alert-chip">Every 24h · On</span>
+                </div>
+                <div class="guide-channel-list">
+                  <div class="guide-channel-card">
+                    <span class="guide-channel-icon guide-channel-icon--tg"><img src="./assets/telegram.svg" width="20" height="20" alt=""></span>
+                    <div class="guide-channel-copy">
+                      <div class="guide-channel-top">
+                        <strong>Telegram</strong>
+                        <span class="guide-channel-status">Connected</span>
+                      </div>
+                      <p class="guide-channel-msg">Whence · 2 new roles — Cloud Sales Intern at Commencis</p>
+                    </div>
+                  </div>
+                  <div class="guide-channel-card">
+                    <span class="guide-channel-icon guide-channel-icon--mail"><img src="./assets/gmail.svg" width="20" height="20" alt=""></span>
+                    <div class="guide-channel-copy">
+                      <div class="guide-channel-top">
+                        <strong>Gmail</strong>
+                        <span class="guide-channel-status">Active</span>
+                      </div>
+                      <p class="guide-channel-msg">Whence · New internship at Commencis · Due Dec 28</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <p class="guide-note">Career pages vary by company — some sites block automated checks or hide listings behind logins.</p>
+    <p class="guide-note">Whence can’t guarantee that every listing from every company will be found. Career pages vary, and some listings may not be accessible to the tracker.</p>
   </section>
 
   <section class="container-wide pricing" id="pricing" aria-labelledby="pricing-title">
@@ -545,6 +549,6 @@
     </div>
   </footer>
   <script src="./showcase.js?v=alerts-5"></script>
-  <script src="./guide.js?v=previews-6"></script>
+  <script src="./guide.js?v=previews-7"></script>
 </body>
 </html>
